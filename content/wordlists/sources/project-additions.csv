@@ -1,0 +1,63 @@
+word,pos,note
+elephant,noun,CEFR-J A2
+giraffe,noun,CEFR-J B1
+duck,noun,CEFR-J A2
+spider,noun,CEFR-J B1
+owl,noun,CEFR-J B2
+fox,noun,CEFR-J B2
+whale,noun,CEFR-J B1
+shark,noun,not in CEFR-J
+crocodile,noun,CEFR-J B2
+hippo,noun,not in CEFR-J
+penguin,noun,CEFR-J B2
+kangaroo,noun,CEFR-J B2
+zebra,noun,CEFR-J B2
+parrot,noun,CEFR-J B1
+goat,noun,CEFR-J B2
+donkey,noun,CEFR-J B2
+kitten,noun,CEFR-J B1
+puppy,noun,CEFR-J B1
+snail,noun,not in CEFR-J
+tortoise,noun,not in CEFR-J
+turtle,noun,CEFR-J B1
+dinosaur,noun,CEFR-J A2
+tail,noun,CEFR-J B2
+wing,noun,CEFR-J B1
+beak,noun,CEFR-J B2
+foot,noun,CEFR-J B1
+teddy,noun,not in CEFR-J
+robot,noun,CEFR-J B1
+balloon,noun,CEFR-J A2
+puzzle,noun,CEFR-J B1
+crayon,noun,not in CEFR-J
+eraser,noun,not in CEFR-J
+glue,noun,not in CEFR-J
+scissors,noun,CEFR-J A2
+sticker,noun,CEFR-J B1
+backpack,noun,CEFR-J B1
+granny,noun,CEFR-J A2
+carrot,noun,CEFR-J A2
+lemonade,noun,CEFR-J A2
+pancake,noun,CEFR-J B2
+forest,noun,CEFR-J A2
+rainbow,noun,CEFR-J B2
+puddle,noun,not in CEFR-J
+cupboard,noun,CEFR-J A2
+hop,verb,CEFR-J B1 (as noun)
+splash,verb,CEFR-J A2
+shout,verb,CEFR-J B1
+wet,adjective,CEFR-J A2
+loud,adjective,CEFR-J B1
+scary,adjective,CEFR-J B1
+silly,adjective,CEFR-J A2
+naughty,adjective,CEFR-J B2
+dragon,noun,not in CEFR-J
+monster,noun,CEFR-J B1
+pirate,noun,CEFR-J B2
+queen,noun,CEFR-J A2
+castle,noun,CEFR-J A2
+treasure,noun,CEFR-J A2
+witch,noun,not in CEFR-J
+giant,noun,CEFR-J B1 (as adjective)
+magic,noun,CEFR-J A2
+magic,adjective,CEFR-J A2
