@@ -74,3 +74,10 @@ a { color: #1a5fb4; }
 .text p.reading { background: #e3effd; border-radius: 6px; box-shadow: 0 0 0 4px #e3effd; }
 .text .spoken { background: #9cc4f5; border-radius: 4px; box-shadow: 0 0 0 2px #9cc4f5; }
 .text .target-word.spoken { background: #9cc4f5; box-shadow: inset 0 -3px 0 #e0b400, 0 0 0 2px #9cc4f5; }
+
+.list footer { margin-top: 32px; font-size: 0.95rem; }
+.credits header { display: flex; align-items: baseline; gap: 16px; }
+.credits h1 { font-size: 1.3rem; margin: 0; }
+.credits h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+.credits p { font-size: 1.05rem; line-height: 1.5; }
+.credits .version { margin-top: 32px; color: #666; font-size: 0.9rem; }
