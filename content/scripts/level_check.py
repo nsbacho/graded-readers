@@ -41,7 +41,7 @@ CONTENT = Path(__file__).resolve().parent.parent
 THRESHOLDS = {
     "A1": {
         "max_sentence_words": 10,  # fail if any sentence is longer
-        "min_coverage": 95.0,      # fail if coverage % is lower
+        "min_coverage": 98.0,      # fail if coverage % is lower
         "min_target_uses": 3,      # fail if a target word is used fewer times
     },
 }

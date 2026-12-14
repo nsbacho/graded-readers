@@ -59,7 +59,7 @@ Thresholds for A1 (in `THRESHOLDS` at the top of `level_check.py`):
 | Check | A1 limit |
 |---|---|
 | Longest sentence | 10 words |
-| Coverage | at least 95% |
+| Coverage | at least 98% |
 | Uses of each target word | at least 3 |
 
 Base forms come from a small built-in rule set plus a table of irregular forms, so
