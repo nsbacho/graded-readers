@@ -1,0 +1,93 @@
+import { useEffect, useState } from "react";
+import books from "virtual:books";
+import type { Book } from "./book";
+
+// Routes live in the URL hash so the static site needs no server setup:
+//   #/                 book list
+//   #/<book id>/<page> one page of a book
+function useHash(): string {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return hash;
+}
+
+export function App() {
+  const [, id, pageParam] = useHash().split("/");
+  const book = books.find((b) => b.id === id);
+  if (!book) return <BookList />;
+  const index = Math.min(Math.max(Number(pageParam) || 1, 1), book.pages.length) - 1;
+  return <Reader book={book} index={index} />;
+}
+
+function BookList() {
+  return (
+    <main className="list">
+      <h1>Books</h1>
+      <ul>
+        {books.map((b) => (
+          <li key={b.id}>
+            <a href={`#/${b.id}/1`}>
+              <span className="title">{b.title}</span>
+              <span className="meta">
+                {b.id} · {b.level} · {b.series} · {b.status}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+function Reader({ book, index }: { book: Book; index: number }) {
+  const page = book.pages[index];
+  const last = book.pages.length - 1;
+  const go = (i: number) => {
+    window.location.hash = `#/${book.id}/${i + 1}`;
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" && index < last) go(index + 1);
+      if (e.key === "ArrowLeft" && index > 0) go(index - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  return (
+    <main className="reader">
+      <header>
+        <a href="#/">← Books</a>
+        <h1>{book.title}</h1>
+      </header>
+
+      <figure className="picture" aria-label="Picture placeholder">
+        <span className="picture-id">{page.image.id}</span>
+        <p>{page.image.brief}</p>
+      </figure>
+
+      <div className="text">
+        {page.sentences.map((s, i) => (
+          <p key={i}>{s}</p>
+        ))}
+      </div>
+
+      <nav>
+        <button onClick={() => go(index - 1)} disabled={index === 0}>
+          Back
+        </button>
+        <span>
+          Page {page.page} of {book.pages.length}
+        </span>
+        <button onClick={() => go(index + 1)} disabled={index === last}>
+          Next
+        </button>
+      </nav>
+    </main>
+  );
+}
