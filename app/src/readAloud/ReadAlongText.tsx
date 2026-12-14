@@ -1,23 +1,25 @@
 import { Fragment } from "react";
-import type { TargetWord } from "../book";
-import { findTarget } from "../TapWords";
+import type { TapWord, TargetWord } from "../book";
+import { findTapWord } from "../TapWords";
 import type { ReadingPosition } from "./useReadAloud";
 import { wordAt, wordSpans } from "./words";
 
 /**
- * The page's sentences. Target words are tap-a-word buttons; while the page is read
+ * The page's sentences. Target words (yellow) and glossed words (purple) are tap-a-word buttons; while the page is read
  * aloud, the sentence and (where the voice reports it) the word being spoken are highlighted.
  */
 export function ReadAlongText({
   sentences,
   position,
   targets,
+  glossed,
   onTap,
 }: {
   sentences: string[];
   position: ReadingPosition | null;
   targets: TargetWord[];
-  onTap: (t: TargetWord) => void;
+  glossed: TargetWord[];
+  onTap: (t: TapWord) => void;
 }) {
   return (
     <div className="text">
@@ -34,12 +36,12 @@ export function ReadAlongText({
               const text = s.slice(w.start, w.end);
               cursor = w.end;
               const spoken = j === current ? "spoken" : "";
-              const t = findTarget(text, targets);
+              const t = findTapWord(text, targets, glossed);
               return (
                 <Fragment key={j}>
                   {before}
                   {t ? (
-                    <button type="button" className={`target-word ${spoken}`.trim()} onClick={() => onTap(t)}>
+                    <button type="button" className={`target-word ${t.kind === "glossed" ? "glossed" : ""} ${spoken}`.replace(/\s+/g, " ").trim()} onClick={() => onTap(t)}>
                       {text}
                     </button>
                   ) : spoken ? (

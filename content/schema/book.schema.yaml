@@ -1,4 +1,4 @@
-# Book file schema, version 1.
+# Book file schema, version 2 (v2 adds glossed_words).
 # JSON Schema (draft 2020-12) written as YAML, so any language can load it.
 # Any change here must bump schema_version and be checked against /content and /app in the same PR.
 $schema: https://json-schema.org/draft/2020-12/schema
@@ -6,7 +6,7 @@ $id: book.schema.yaml
 title: Graded reader book
 type: object
 additionalProperties: false
-required: [id, schema_version, title, series, level, status, stats, allowed_off_list, target_words, pages]
+required: [id, schema_version, title, series, level, status, stats, allowed_off_list, target_words, glossed_words, pages]
 
 properties:
   id:
@@ -15,7 +15,7 @@ properties:
     pattern: "^L[0-9]+-B[0-9]{2,}$"
 
   schema_version:
-    const: 1
+    const: 2
 
   title:
     type: string
@@ -51,7 +51,7 @@ properties:
         type: integer
         minimum: 0
       coverage:
-        description: Percent of running words on the level wordlist (0-100). null until the level check has run.
+        description: Percent of running words on the level wordlist (0-100), leaving out names and glossed words. null until the level check has run.
         type: [number, "null"]
         minimum: 0
         maximum: 100
@@ -90,6 +90,34 @@ properties:
           minLength: 1
         pages:
           description: Page numbers where the word appears.
+          type: array
+          minItems: 1
+          items:
+            type: integer
+            minimum: 1
+
+  glossed_words:
+    description: >-
+      Above-level words the book needs (not on the level wordlist), each with a simple definition.
+      The app highlights them in their own color with a pop-up. Like names, they are left out of
+      coverage; the level check caps how many a book may have. A word can't be both glossed and a target word.
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [word, pos, definition, pages]
+      properties:
+        word:
+          type: string
+          minLength: 1
+        pos:
+          enum: [noun, verb, adjective, adverb, preposition, pronoun, determiner, conjunction, interjection, phrase]
+        definition:
+          description: A simple definition a child can read.
+          type: string
+          minLength: 1
+        pages:
+          description: Page numbers where the word appears (checked by the level check).
           type: array
           minItems: 1
           items:

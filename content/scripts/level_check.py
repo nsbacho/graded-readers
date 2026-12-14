@@ -10,7 +10,8 @@ For each book it reports:
   - words not on the level wordlist (after reducing each word to its base form,
     e.g. runs -> run, went -> go, bigger -> big) that aren't in allowed_off_list
   - sentence lengths and the longest sentence
-  - coverage: % of running words that are on the wordlist
+  - coverage: % of running words that are on the wordlist (names and glossed words left out)
+  - glossed words (above-level words with a definition): at most MAX_GLOSSED_WORDS per book
   - target words used fewer than MIN_TARGET_USES times
   - page vocab tags that don't match where target words really appear
   - stats in the file that don't match the text
@@ -45,6 +46,7 @@ THRESHOLDS = {
         "max_sentence_words": 10,  # fail if any sentence is longer
         "min_coverage": 98.0,      # fail if coverage % is lower
         "min_target_uses": 3,      # fail if a target word is used fewer times
+        "max_glossed_words": 3,    # fail if a book glosses more different above-level words
     },
 }
 WORDLISTS = {"A1": CONTENT / "wordlists" / "A1.csv"}
@@ -220,12 +222,14 @@ def parts(token: str) -> list[str]:
 # Checking a book
 # ---------------------------------------------------------------------------
 class Allowed:
-    """allowed_off_list, matched case-insensitively and by base form (meow covers meows)."""
+    """allowed_off_list plus glossed_words, matched case-insensitively and by base form (meow covers meows)."""
 
-    def __init__(self, entries: list[dict]):
-        self.words = {e["word"].lower(): e["word"] for e in entries}
-        # Entries written with a capital letter (Kim, Dot) are names: left out of coverage.
-        self.names = {e["word"].lower() for e in entries if e["word"][:1].isupper()}
+    def __init__(self, entries: list[dict], glossed: list[dict] = ()):
+        self.words = {e["word"].lower(): e["word"] for e in [*entries, *glossed]}
+        # Entries written with a capital letter (Kim, Dot) are names, and glossed words have their own
+        # definition in the book: both are left out of coverage.
+        self.glossed = {g["word"].lower() for g in glossed}
+        self.names = {e["word"].lower() for e in entries if e["word"][:1].isupper()} | self.glossed
         self.used = set()
 
     def match(self, word: str) -> str | None:
@@ -242,6 +246,10 @@ def word_status(piece: str, wl: Wordlist, allowed: Allowed) -> tuple[str, str]:
     if piece.replace(",", "").replace(".", "").isdigit():
         return "number", piece
     low = piece.lower()
+    # A glossed word wins over the list, so "dig" (verb, glossed) isn't counted as A1 "dig" (noun).
+    entry = allowed.match(piece)
+    if entry and entry in allowed.glossed:
+        return "allowed", entry
     base = lookup(low, wl)
     if base:
         return "on", base
@@ -263,8 +271,9 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     level = book["level"]
     th = THRESHOLDS[level]
     wl = Wordlist(WORDLISTS[level])
-    allowed = Allowed(book["allowed_off_list"])
+    allowed = Allowed(book["allowed_off_list"], book["glossed_words"])
     targets = {t["word"].lower(): t for t in book["target_words"]}
+    glossed = {g["word"].lower(): g for g in book["glossed_words"]}
 
     lines: list[str] = []
     fail: list[str] = []
@@ -273,6 +282,8 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     off_list: dict[str, set[int]] = defaultdict(set)
     target_pages: dict[str, set[int]] = defaultdict(set)
     target_uses: Counter = Counter()
+    glossed_pages: dict[str, set[int]] = defaultdict(set)
+    glossed_uses: Counter = Counter()
     sentence_lengths: list[tuple[int, int, str]] = []  # (words, page, sentence)
     running = covered = names = 0
 
@@ -287,7 +298,7 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
         for m in HAVE_GOT_RE.finditer(text):
             us_fails.append(f"American English: '{m.group(0)}' {where}, use 'has' / 'have' (e.g. 'Ben has a hat'): {text}")
 
-    for t in book["target_words"]:
+    for t in [*book["target_words"], *book["glossed_words"]]:
         us_check(t["definition"], f"in the definition of '{t['word']}'")
 
     grammar = GrammarCheck(level)
@@ -330,6 +341,10 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
                         target_uses[base] += 1
                         target_pages[base].add(n)
                         break
+                    if base in glossed:
+                        glossed_uses[base] += 1
+                        glossed_pages[base].add(n)
+                        break
 
     counted = running - names
     coverage = round(100 * covered / counted, 1) if counted else 100.0
@@ -366,8 +381,22 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
         if found - tagged:
             fail.append(f"target word '{t['word']}' appears on page(s) {sorted(found - tagged)} without a vocab tag")
 
+    # --- glossed words
+    if len(glossed) > th["max_glossed_words"]:
+        fail.append(f"{len(glossed)} glossed words, the limit is {th['max_glossed_words']}")
+    for gw, g in glossed.items():
+        found = glossed_pages[gw]
+        if not found:
+            fail.append(f"glossed word '{g['word']}' is not used in the book")
+        elif set(g["pages"]) != found:
+            fail.append(f"glossed word '{g['word']}': pages {sorted(g['pages'])} don't match where it appears {sorted(found)}")
+        if wl.has(gw, {g["pos"]}):  # same spelling with another part of speech is fine (A1 has "dig" only as a noun)
+            fail.append(f"glossed word '{g['word']}' ({g['pos']}) is on the {level} list; make it a target word or leave it plain")
+
     # --- allowed list hygiene (warnings only)
     for low, word in allowed.words.items():
+        if low in allowed.glossed:
+            continue
         if low not in allowed.used:
             warn.append(f"allowed_off_list '{word}' is not used in the book")
         elif lookup(low, wl):
@@ -404,6 +433,13 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     lines.append("sentence lengths: " + ", ".join(f"{k if k < 12 else '12+'}w x{v}" for k, v in sorted(dist.items())))
     if targets:
         lines.append("target words: " + ", ".join(f"{t['word']} x{target_uses[tw]}" for tw, t in targets.items()))
+    if glossed:
+        total = sum(glossed_uses.values())
+        lines.append(
+            f"glossed words ({len(glossed)} of max {th['max_glossed_words']}, left out of coverage): "
+            + ", ".join(f"{g['word']} x{glossed_uses[gw]}" for gw, g in glossed.items())
+            + f" = {total} of {running} words"
+        )
     lines.append(f"grammar: {len(grammar_fails)} problem(s)" if grammar_fails else "grammar: ok")
     lines += [f"FAIL: {f}" if not f.startswith("    ") else f for f in fail]
     lines += [f"warn: {w}" for w in warn]

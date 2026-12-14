@@ -4,9 +4,10 @@
 # Ben comes back hungry and the sandwich is gone. Is it the bird? No. Dot digs a big
 # hole and finds it. Twist ending: the sandwich is full of sand, so Ben gives it to
 # Dot, which is what Dot wanted all along. (Running gag: Ben's lost sandwich.)
+# sand and dig are above A1, so they are glossed words (own color and pop-up in the app).
 # Stats and status filled in by content/scripts/level_check.py --write.
 id: L1-B04
-schema_version: 1
+schema_version: 2
 title: Dot at the Beach
 series: Kim, Ben and Dot
 level: A1
@@ -31,22 +32,24 @@ target_words:
     pos: noun
     definition: The land next to the sea. It has sand.
     pages: [1, 5, 13]
-  - word: sand
-    pos: noun
-    definition: Very small yellow bits on the beach. You can make things with it.
-    pages: [3, 4, 6, 12]
   - word: sea
     pos: noun
     definition: A very big blue water. Fish live in it.
     pages: [5, 6, 8]
-  - word: dig
-    pos: verb
-    definition: To make a hole in the ground with your hands, feet or a tool.
-    pages: [3, 4, 6, 9, 10]
   - word: hungry
     pos: adjective
     definition: You want to eat.
     pages: [7, 9, 13]
+
+glossed_words:
+  - word: sand
+    pos: noun
+    definition: Very small yellow bits on the beach. You can make things with it.
+    pages: [3, 4, 6, 12]
+  - word: dig
+    pos: verb
+    definition: To make a hole in the ground with your hands, feet or a tool.
+    pages: [3, 4, 6, 9, 10]
 
 pages:
   - page: 1
@@ -77,7 +80,7 @@ pages:
     sentences:
       - Kim and Ben make a castle in the sand.
       - Dot digs in the sand too.
-    vocab: [sand, dig]
+    vocab: []
     image:
       id: L1-B04-p03
       brief: >-
@@ -90,7 +93,7 @@ pages:
       - Sand is on Kim.
       - Sand is on the castle!
       - '"Stop, Dot!" says Kim.'
-    vocab: [dig, sand]
+    vocab: []
     image:
       id: L1-B04-p04
       brief: >-
@@ -114,7 +117,7 @@ pages:
       - The sea is blue and cold.
       - Kim and Ben swim and play.
       - And Dot digs in the sand.
-    vocab: [sea, dig, sand]
+    vocab: [sea]
     image:
       id: L1-B04-p06
       brief: >-
@@ -151,7 +154,7 @@ pages:
       - Dot digs again.
       - '"Not now, Dot!" says Ben.'
       - '"I am hungry!"'
-    vocab: [dig, hungry]
+    vocab: [hungry]
     image:
       id: L1-B04-p09
       brief: >-
@@ -162,7 +165,7 @@ pages:
     sentences:
       - Dot digs a big hole.
       - There is something in the hole!
-    vocab: [dig]
+    vocab: []
     image:
       id: L1-B04-p10
       brief: >-
@@ -184,7 +187,7 @@ pages:
     sentences:
       - Ben looks at his sandwich.
       - But it is full of sand!
-    vocab: [sand]
+    vocab: []
     image:
       id: L1-B04-p12
       brief: >-

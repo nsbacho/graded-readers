@@ -37,13 +37,23 @@ class Tokens(unittest.TestCase):
 
 
 class Book(unittest.TestCase):
-    def check(self, edit):
+    def check(self, edit, write=False):
         text = edit(EXAMPLE.read_text())
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "A1" / "L1-B00.yaml"
             path.parent.mkdir()
             path.write_text(text)
+            if write:
+                lc.check_book(path, write=True)
             return lc.check_book(path, write=False)
+
+    @staticmethod
+    def gloss(*entries):
+        """Edit that puts the given (word, pos, pages) entries in glossed_words."""
+        items = "".join(
+            f"  - word: {w}\n    pos: {pos}\n    definition: A test word.\n    pages: {pages}\n" for w, pos, pages in entries
+        )
+        return lambda t: t.replace("glossed_words: []\n", "glossed_words:\n" + items)
 
     def test_example_book_passes(self):
         passed, lines = lc.check_book(EXAMPLE, write=False)
@@ -90,6 +100,38 @@ class Book(unittest.TestCase):
         passed, lines = self.check(lambda t: t.replace("word_count: 89", "word_count: 90"))
         self.assertFalse(passed)
         self.assertTrue(any("stats.word_count" in line for line in lines))
+
+
+    def test_glossed_word_passes_and_is_left_out_of_coverage(self):
+        add = self.gloss(("wombat", "noun", "[2]"))
+        passed, lines = self.check(lambda t: add(t.replace("No! It is a ball.", "No! It is a wombat.")), write=True)
+        self.assertTrue(passed, "\n".join(lines))
+        self.assertTrue(any("glossed words (1 of max 3" in line and "wombat x1" in line for line in lines), "\n".join(lines))
+        self.assertTrue(any("coverage 98.8%" in line for line in lines), "\n".join(lines))
+
+    def test_glossed_word_pages_must_match_text(self):
+        add = self.gloss(("wombat", "noun", "[3]"))
+        passed, lines = self.check(lambda t: add(t.replace("No! It is a ball.", "No! It is a wombat.")), write=True)
+        self.assertFalse(passed)
+        self.assertTrue(any("'wombat': pages [3] don't match where it appears [2]" in line for line in lines), "\n".join(lines))
+
+    def test_too_many_glossed_words_fail(self):
+        add = self.gloss(("wombat", "noun", "[2]"), ("koala", "noun", "[2]"), ("emu", "noun", "[2]"), ("dingo", "noun", "[2]"))
+        passed, lines = self.check(
+            lambda t: add(t.replace("No! It is a ball.", "No! It is a wombat, koala, emu and dingo.")), write=True
+        )
+        self.assertFalse(passed)
+        self.assertTrue(any("4 glossed words, the limit is 3" in line for line in lines), "\n".join(lines))
+
+    def test_glossed_word_on_the_list_fails(self):
+        passed, lines = self.check(self.gloss(("ball", "noun", "[2]")), write=True)
+        self.assertFalse(passed)
+        self.assertTrue(any("glossed word 'ball' (noun) is on the A1 list" in line for line in lines), "\n".join(lines))
+
+    def test_word_cannot_be_target_and_glossed(self):
+        passed, lines = self.check(self.gloss(("box", "noun", "[4, 7, 8]")))
+        self.assertFalse(passed)
+        self.assertTrue(any("'box' is both a target word and a glossed word" in line for line in lines), "\n".join(lines))
 
 
 if __name__ == "__main__":

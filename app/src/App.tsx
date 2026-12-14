@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import books from "virtual:books";
-import type { Book, TargetWord } from "./book";
+import type { Book, TapWord } from "./book";
 import { ReadAlongText } from "./readAloud/ReadAlongText";
 import { useReadAloud } from "./readAloud/useReadAloud";
 import { WordCard } from "./TapWords";
@@ -79,7 +79,7 @@ function Reader({ book, index }: { book: Book; index: number }) {
   const page = book.pages[index];
   const last = book.pages.length - 1;
   const readAloud = useReadAloud(page.sentences, `${book.id}/${index}`);
-  const [word, setWord] = useState<TargetWord | null>(null);
+  const [word, setWord] = useState<TapWord | null>(null);
   const closeWord = useCallback(() => setWord(null), []);
   const go = (i: number) => {
     window.location.hash = `#/${book.id}/${i + 1}`;
@@ -122,6 +122,7 @@ function Reader({ book, index }: { book: Book; index: number }) {
         sentences={page.sentences}
         position={readAloud.position}
         targets={book.target_words}
+        glossed={book.glossed_words}
         onTap={setWord}
       />
 

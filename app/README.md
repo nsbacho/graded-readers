@@ -25,6 +25,8 @@ npm run build    # static site in app/dist
   Tap-a-word: the book's target words are highlighted on every page (also in plural form, e.g. "hats").
   Tapping one opens a card with the word and its `definition` from `target_words`. Other words are
   plain text, because the book files only define target words.
+  Glossed words (`glossed_words`: a few above-level words a book needs, like "sand") are tappable
+  too, in light purple instead of yellow; their card says "A harder word".
   The Play button reads the page aloud (see below).
 
 ## Read-along
@@ -51,4 +53,4 @@ Book files have their own `schema_version`, which changes only with the schema.
 - Make the bump in the feature's own PR. After it merges, tag the merge commit `vX.Y.Z` and
   create a GitHub release with a one-line summary.
 
-History: 0.1.0 reading screen, 0.2.0 tap-a-word, 0.3.0 read-along (and the Credits page).
+History: 0.1.0 reading screen, 0.2.0 tap-a-word, 0.3.0 read-along (and the Credits page), 0.4.0 glossed words (schema v2).
