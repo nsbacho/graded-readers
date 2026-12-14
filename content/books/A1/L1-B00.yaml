@@ -1,0 +1,111 @@
+# Hand-made example book showing the schema. Not one of the pilot books.
+# Character IDs (tmp-girl, tmp-cat, tmp-dog) are placeholders until the series bible is approved.
+# Not yet run through the level check, so status is draft and coverage is null.
+id: L1-B00
+schema_version: 1
+title: Where Is the Cat?
+series: Example
+level: A1
+status: draft
+
+stats:
+  word_count: 89
+  pages: 8
+  longest_sentence: 8
+  coverage: null
+
+allowed_off_list:
+  - word: Mia
+    reason: Character name.
+  - word: meow
+    reason: Animal sound. The picture shows the cat.
+
+target_words:
+  - word: under
+    pos: preposition
+    definition: Below something.
+    pages: [2, 5, 8]
+  - word: behind
+    pos: preposition
+    definition: At the back of something.
+    pages: [3, 4, 6]
+  - word: box
+    pos: noun
+    definition: A thing with sides. You can put things in it.
+    pages: [4, 7, 8]
+
+pages:
+  - page: 1
+    sentences:
+      - This is Mia.
+      - This is her cat.
+      - Where is the cat?
+    vocab: []
+    image:
+      id: L1-B00-p01
+      brief: tmp-girl stands in her bedroom, holding a photo of tmp-cat and looking around. No cat in the room.
+
+  - page: 2
+    sentences:
+      - Is the cat under the bed?
+      - No! It is a ball.
+    vocab: [under]
+    image:
+      id: L1-B00-p02
+      brief: tmp-girl lies on the floor and looks under the bed. Under the bed is a round orange ball, not a cat.
+
+  - page: 3
+    sentences:
+      - Is the cat behind the door?
+      - No! It is a coat.
+    vocab: [behind]
+    image:
+      id: L1-B00-p03
+      brief: tmp-girl pulls the door open. Behind the door, a furry coat hangs on a hook.
+
+  - page: 4
+    sentences:
+      - Is the cat behind the box?
+      - No! It is a hat.
+    vocab: [behind, box]
+    image:
+      id: L1-B00-p04
+      brief: A big brown box with a closed lid. tmp-girl looks behind it and finds a hat. Make the box clearly visible; it comes back on pages 7 and 8.
+
+  - page: 5
+    sentences:
+      - Is the cat under the table?
+      - No! It is a dog!
+    vocab: [under]
+    image:
+      id: L1-B00-p05
+      brief: tmp-girl looks under the kitchen table. tmp-dog is under the table and smiles at her. Funny moment.
+
+  - page: 6
+    sentences:
+      - Is the cat behind the chair?
+      - No! It is a bag.
+    vocab: [behind]
+    image:
+      id: L1-B00-p06
+      brief: tmp-girl looks behind a chair and finds a school bag.
+
+  - page: 7
+    sentences:
+      - Mia is sad.
+      - She sits on the big box.
+      - Where is the cat?
+    vocab: [box]
+    image:
+      id: L1-B00-p07
+      brief: tmp-girl sits on the closed brown box from page 4, looking sad. A tiny cat tail pokes out from under the lid, for sharp-eyed readers.
+
+  - page: 8
+    sentences:
+      - Meow!
+      - Look!
+      - The cat is in the box, under Mia!
+    vocab: [under, box]
+    image:
+      id: L1-B00-p08
+      brief: tmp-girl jumps up and opens the lid. tmp-cat sits inside the box and looks up at her. tmp-girl laughs.
