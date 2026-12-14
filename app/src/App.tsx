@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import books from "virtual:books";
 import type { Book, TargetWord } from "./book";
-import { Sentence, WordCard } from "./TapWords";
+import { ReadAlongText } from "./readAloud/ReadAlongText";
+import { useReadAloud } from "./readAloud/useReadAloud";
+import { WordCard } from "./TapWords";
 
 // Routes live in the URL hash so the static site needs no server setup:
 //   #/                 book list
@@ -47,6 +49,7 @@ function BookList() {
 function Reader({ book, index }: { book: Book; index: number }) {
   const page = book.pages[index];
   const last = book.pages.length - 1;
+  const readAloud = useReadAloud(page.sentences, `${book.id}/${index}`);
   const [word, setWord] = useState<TargetWord | null>(null);
   const closeWord = useCallback(() => setWord(null), []);
   const go = (i: number) => {
@@ -75,11 +78,23 @@ function Reader({ book, index }: { book: Book; index: number }) {
         <p>{page.image.brief}</p>
       </figure>
 
-      <div className="text">
-        {page.sentences.map((s, i) => (
-          <Sentence key={i} text={s} targets={book.target_words} onTap={setWord} />
-        ))}
-      </div>
+      {readAloud.available && (
+        <button
+          className={`play${readAloud.playing ? " playing" : ""}`}
+          onClick={readAloud.playing ? readAloud.stop : readAloud.play}
+          aria-label={readAloud.playing ? "Stop reading" : "Read this page aloud"}
+        >
+          <span aria-hidden="true">{readAloud.playing ? "■" : "▶"}</span>
+          {readAloud.playing ? "Stop" : "Play"}
+        </button>
+      )}
+
+      <ReadAlongText
+        sentences={page.sentences}
+        position={readAloud.position}
+        targets={book.target_words}
+        onTap={setWord}
+      />
 
       <nav>
         <button onClick={() => go(index - 1)} disabled={index === 0}>
