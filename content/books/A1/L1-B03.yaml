@@ -6,7 +6,7 @@
 # The teacher is CH-04 in the series bible.
 # Stats and status filled in by content/scripts/level_check.py --write.
 id: L1-B03
-schema_version: 1
+schema_version: 2
 title: Dot Goes to School
 series: Kim, Ben and Dot
 level: A1
@@ -49,6 +49,8 @@ target_words:
     pos: noun
     definition: You write and draw with it.
     pages: [8, 9, 12]
+
+glossed_words: []
 
 pages:
   - page: 1

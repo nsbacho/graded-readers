@@ -2,7 +2,7 @@
 # Character IDs (tmp-girl, tmp-cat, tmp-dog) are placeholders until the series bible is approved.
 # Stats and status filled in by content/scripts/level_check.py --write.
 id: L1-B00
-schema_version: 1
+schema_version: 2
 title: Where Is the Cat?
 series: Example
 level: A1
@@ -33,6 +33,8 @@ target_words:
     pos: noun
     definition: A thing with sides. You can put things in it.
     pages: [4, 7, 8]
+
+glossed_words: []
 
 pages:
   - page: 1

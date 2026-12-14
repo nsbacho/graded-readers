@@ -3,7 +3,7 @@
 # Then it rains: Kim and Ben get wet, and Dot is dry under the umbrella.
 # Stats and status filled in by content/scripts/level_check.py --write.
 id: L1-B02
-schema_version: 1
+schema_version: 2
 title: Dot and the Umbrella
 series: Kim, Ben and Dot
 level: A1
@@ -44,6 +44,8 @@ target_words:
     pos: adjective
     definition: With water on it. Not dry.
     pages: [8, 9, 10]
+
+glossed_words: []
 
 pages:
   - page: 1

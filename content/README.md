@@ -44,7 +44,15 @@ It runs `validate.py` first, then for each book:
   longest sentence and how many sentences there are of each length.
 - **Coverage.** % of running words that are on the list. Allowed words count as
   off-list, except names: allowed entries written with a capital letter (`Kim`) are
-  left out of the count, so a book isn't penalised for its characters.
+  left out of the count, so a book isn't penalised for its characters. Glossed words
+  are left out too (see below).
+- **Glossed words.** A book may need a few words above its level (`sand` and `dig` in a
+  beach story). List them in `glossed_words`, each with a simple definition. They pass the
+  off-list check, are left out of coverage like names, and the app shows them in their own
+  color with a pop-up. A book may have at most 3. The check fails if a glossed word is
+  really on the list (with the same part of speech), or if its `pages` don't match the text,
+  and it reports how often each one is used so the reviewer can see them. Don't add a word to
+  `wordlists/sources/project-additions.csv` just to raise one book's coverage: gloss it instead.
 - **Target words.** Each must be used at least 3 times (any form counts), and each
   page's `vocab` tags must match the pages where target words really appear.
 - **Grammar.** Each sentence is parsed with spaCy and checked against the
@@ -77,6 +85,7 @@ Thresholds for A1 (in `THRESHOLDS` at the top of `level_check.py`):
 | Longest sentence | 10 words |
 | Coverage | at least 98% |
 | Uses of each target word | at least 3 |
+| Different glossed words | at most 3 |
 
 Base forms come from a small built-in rule set plus a table of irregular forms, so
 vocabulary results are the same on every machine. The grammar check needs spaCy

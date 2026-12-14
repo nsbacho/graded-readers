@@ -47,6 +47,11 @@ def structural_errors(path: Path, book: dict) -> list[str]:
         tagged = sorted(p["page"] for p in book["pages"] if t["word"] in p["vocab"])
         if sorted(t["pages"]) != tagged:
             errors.append(f"target word '{t['word']}': pages {t['pages']} don't match pages tagged with it {tagged}")
+    glossed = [g["word"] for g in book["glossed_words"]]
+    for word in sorted(set(glossed) & targets):
+        errors.append(f"'{word}' is both a target word and a glossed word; use one list")
+    for word in sorted({w for w in glossed if glossed.count(w) > 1}):
+        errors.append(f"glossed word '{word}' is listed more than once")
     return errors
 
 

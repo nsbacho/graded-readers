@@ -4,7 +4,7 @@
 # The pictures show Dot with the hat from page 3 on, before the text does.
 # Stats and status filled in by content/scripts/level_check.py --write.
 id: L1-B01
-schema_version: 1
+schema_version: 2
 title: Where Is Ben's Hat?
 series: Kim, Ben and Dot
 level: A1
@@ -49,6 +49,8 @@ target_words:
     pos: noun
     definition: A very big plant. It has a lot of green leaves.
     pages: [8, 9, 10]
+
+glossed_words: []
 
 pages:
   - page: 1
