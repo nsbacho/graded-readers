@@ -1,0 +1,211 @@
+# Pilot book 3. Premise: on a school morning Dot hides in Kim's big school bag.
+# The pictures show her tail and ears before the text says so. In class the
+# "Woof!" gets Ben told off ("It isn't me!"). Kim looks for a pencil and finds Dot,
+# who has the pencil. Twist ending: the teacher laughs, and Dot is the most quiet
+# one in the classroom.
+# The teacher is a new adult with no ID in the series bible; briefs describe her.
+# Stats and status filled in by content/scripts/level_check.py --write.
+id: L1-B03
+schema_version: 1
+title: Dot Goes to School
+series: Kim, Ben and Dot
+level: A1
+status: level-checked
+
+stats:
+  word_count: 164
+  pages: 13
+  longest_sentence: 7
+  coverage: 99.3
+
+allowed_off_list:
+  - word: Kim
+    reason: Character name (CH-01).
+  - word: Ben
+    reason: Character name (CH-02).
+  - word: Dot
+    reason: Character name (CH-03, the dog).
+  - word: woof
+    reason: Dot's sound, a series catchphrase (as in L1-B01). The picture shows Dot barking.
+
+target_words:
+  - word: bag
+    pos: noun
+    definition: You carry things in it. Kim takes it to school.
+    pages: [1, 4, 8, 9, 10]
+  - word: teacher
+    pos: noun
+    definition: The person at school who helps you learn.
+    pages: [3, 5, 6, 11, 12, 13]
+  - word: classroom
+    pos: noun
+    definition: The room at school where you have lessons.
+    pages: [3, 7, 10]
+  - word: quiet
+    pos: adjective
+    definition: With no noise. Not loud.
+    pages: [5, 6, 7, 13]
+  - word: pencil
+    pos: noun
+    definition: You write and draw with it.
+    pages: [8, 9, 12]
+
+pages:
+  - page: 1
+    sentences:
+      - It is Monday morning.
+      - Kim and Ben go to school.
+      - Kim has a big bag.
+    vocab: [bag]
+    image:
+      id: L1-B03-p01
+      brief: >-
+        Outside ST-01, Kim's house, in the morning. CH-01 and CH-02 walk towards school.
+        CH-01 carries a very big blue school bag on her back. A white tail with a wagging
+        tip sticks out of the top of the bag. CH-01 and CH-02 have not seen it.
+
+  - page: 2
+    sentences:
+      - '"Bye, Dot!" says Kim.'
+      - But Dot is not at the door.
+      - Where is Dot?
+    vocab: []
+    image:
+      id: L1-B03-p02
+      brief: >-
+        CH-01 turns and waves at the open front door of the house. No dog there, only an
+        empty dog bed. On CH-01's back, two white ears and one eye with a black spot (CH-03)
+        peep out of the big blue bag.
+
+  - page: 3
+    sentences:
+      - They go into the classroom.
+      - '"Good morning, class," says the teacher.'
+    vocab: [classroom, teacher]
+    image:
+      id: L1-B03-p03
+      brief: >-
+        ST-02, the classroom: desks, chairs, a board, children's pictures on the wall. The
+        teacher (a friendly young woman with glasses and a yellow cardigan; not in the series
+        bible) stands at the front and smiles. CH-01 and CH-02 walk in. The blue bag on
+        CH-01's back has a bump in it shaped like a small dog.
+
+  - page: 4
+    sentences:
+      - Kim puts her bag under her desk.
+      - The bag jumps!
+      - Kim does not see it.
+    vocab: [bag]
+    image:
+      id: L1-B03-p04
+      brief: >-
+        CH-01 sits at her desk, looking at the board. Under the desk the blue bag jumps a
+        little off the floor, with small motion lines. CH-02 sits at the next desk.
+
+  - page: 5
+    sentences:
+      - The teacher writes on the board.
+      - '"Now please be quiet," she says.'
+    vocab: [teacher, quiet]
+    image:
+      id: L1-B03-p05
+      brief: >-
+        The teacher writes simple words on the board, finger to her lips. The class sits
+        still. Under CH-01's desk, CH-03's nose pushes the bag open a little.
+
+  - page: 6
+    sentences:
+      - '"Woof!"'
+      - '"Ben!" says the teacher.'
+      - '"Be quiet, please!"'
+    vocab: [teacher, quiet]
+    image:
+      id: L1-B03-p06
+      brief: >-
+        The teacher turns round from the board and looks at CH-02. All the children look at
+        CH-02 too. A "Woof!" speech shape comes from under CH-01's desk, from the bag.
+        CH-02 looks surprised.
+
+  - page: 7
+    sentences:
+      - '"It isn''t me!" says Ben.'
+      - The classroom is quiet again.
+    vocab: [classroom, quiet]
+    image:
+      id: L1-B03-p07
+      brief: >-
+        CH-02 holds up both hands: "It isn't me!" The teacher has her hands on her hips. The
+        children are quiet. CH-01 looks down at her bag and starts to understand.
+
+  - page: 8
+    sentences:
+      - Kim opens her bag.
+      - She wants a pencil.
+      - But there is no pencil!
+    vocab: [bag, pencil]
+    image:
+      id: L1-B03-p08
+      brief: >-
+        Close-up of CH-01 holding the open blue bag on her knees and looking inside. Books
+        and a pencil case, but the pencil case is open and empty. Behind the books, the
+        reader can see a white tail and a yellow pencil.
+
+  - page: 9
+    sentences:
+      - Kim looks in the bag again.
+      - Dot is in her bag!
+      - And Dot has the pencil.
+    vocab: [bag, pencil]
+    image:
+      id: L1-B03-p09
+      brief: >-
+        CH-03's head pops up out of the blue bag, with the yellow pencil in her mouth and her
+        tail wagging. CH-01's mouth is open in surprise.
+
+  - page: 10
+    sentences:
+      - Dot jumps out of the bag.
+      - She runs around the classroom.
+    vocab: [bag, classroom]
+    image:
+      id: L1-B03-p10
+      brief: >-
+        Wide view of the classroom. CH-03 runs between the desks with the pencil in her
+        mouth. Children laugh and point. Papers fly. CH-01 runs after CH-03.
+
+  - page: 11
+    sentences:
+      - Ben laughs.
+      - The class laughs.
+      - Is the teacher angry?
+    vocab: [teacher]
+    image:
+      id: L1-B03-p11
+      brief: >-
+        CH-02 laughs, pointing at CH-03. The children laugh. The teacher stands still and
+        looks at CH-03 with a serious face. The reader can't tell yet if she is angry.
+
+  - page: 12
+    sentences:
+      - No! The teacher laughs too.
+      - '"Hello, Dot," she says.'
+      - '"Give me the pencil, please."'
+    vocab: [teacher, pencil]
+    image:
+      id: L1-B03-p12
+      brief: >-
+        The teacher kneels down, laughing, and holds out her hand. CH-03 sits and puts the
+        yellow pencil in the teacher's hand.
+
+  - page: 13
+    sentences:
+      - Now Dot sits at a desk.
+      - She is very quiet.
+      - '"Good dog, Dot!" says the teacher.'
+    vocab: [quiet, teacher]
+    image:
+      id: L1-B03-p13
+      brief: >-
+        CH-03 sits on a chair at a desk between CH-01 and CH-02, very still and proud, like
+        the best student. The teacher smiles at her. CH-02 is wriggling and CH-01 is giggling,
+        so Dot is the most quiet one in the room.
