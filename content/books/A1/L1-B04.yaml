@@ -1,0 +1,207 @@
+# Pilot book 4. Premise: a hot day at the beach (new setting ST-04). Ben brings a big
+# sandwich. Dot keeps digging in the sand and Kim and Ben tell her to stop. While
+# they swim in the sea, the pictures show Dot taking the sandwich and burying it.
+# Ben comes back hungry and the sandwich is gone. Is it the bird? No. Dot digs a big
+# hole and finds it. Twist ending: the sandwich is full of sand, so Ben gives it to
+# Dot, which is what Dot wanted all along. (Running gag: Ben's lost sandwich.)
+# Stats and status filled in by content/scripts/level_check.py --write.
+id: L1-B04
+schema_version: 1
+title: Dot at the Beach
+series: Kim, Ben and Dot
+level: A1
+status: level-checked
+
+stats:
+  word_count: 197
+  pages: 13
+  longest_sentence: 9
+  coverage: 100.0
+
+allowed_off_list:
+  - word: Kim
+    reason: Character name (CH-01).
+  - word: Ben
+    reason: Character name (CH-02).
+  - word: Dot
+    reason: Character name (CH-03, the dog).
+
+target_words:
+  - word: beach
+    pos: noun
+    definition: The land next to the sea. It has sand.
+    pages: [1, 5, 13]
+  - word: sand
+    pos: noun
+    definition: Very small yellow bits on the beach. You can make things with it.
+    pages: [3, 4, 6, 12]
+  - word: sea
+    pos: noun
+    definition: A very big blue water. Fish live in it.
+    pages: [5, 6, 8]
+  - word: dig
+    pos: verb
+    definition: To make a hole in the ground with your hands, feet or a tool.
+    pages: [3, 4, 6, 9, 10]
+  - word: hungry
+    pos: adjective
+    definition: You want to eat.
+    pages: [7, 9, 13]
+
+pages:
+  - page: 1
+    sentences:
+      - It is a hot, sunny day.
+      - Kim, Ben and Dot go to the beach.
+    vocab: [beach]
+    image:
+      id: L1-B04-p01
+      brief: >-
+        ST-04, the beach: yellow sand, a blue sea with small waves, a bright sun. CH-01 and
+        CH-02 walk onto the beach in summer clothes. CH-01 carries a towel and a bucket.
+        CH-02 carries a big bag. CH-03 runs in front of them, ears flying.
+
+  - page: 2
+    sentences:
+      - Ben has a big bag.
+      - '"What is in the bag?" says Kim.'
+      - '"My big sandwich!" says Ben.'
+    vocab: []
+    image:
+      id: L1-B04-p02
+      brief: >-
+        CH-02 opens his bag and proudly shows CH-01 a huge sandwich. CH-01 laughs.
+        Hidden detail: CH-03 sits very still, looking only at the sandwich, licking her lips.
+
+  - page: 3
+    sentences:
+      - Kim and Ben make a castle in the sand.
+      - Dot digs in the sand too.
+    vocab: [sand, dig]
+    image:
+      id: L1-B04-p03
+      brief: >-
+        CH-01 and CH-02 kneel and build a sandcastle with the bucket. Next to them CH-03
+        digs fast with her front paws, and sand flies up behind her.
+
+  - page: 4
+    sentences:
+      - Dot digs and digs.
+      - Sand is on Kim.
+      - Sand is on the castle!
+      - '"Stop, Dot!" says Kim.'
+    vocab: [dig, sand]
+    image:
+      id: L1-B04-p04
+      brief: >-
+        Sand from CH-03's digging lands on CH-01's hair and on the sandcastle, which now has
+        a broken tower. CH-01 holds up her hand: "Stop, Dot!" CH-02 laughs.
+
+  - page: 5
+    sentences:
+      - '"Now we can swim!" says Ben.'
+      - His bag is on the beach.
+      - Kim and Ben run to the sea.
+    vocab: [beach, sea]
+    image:
+      id: L1-B04-p05
+      brief: >-
+        CH-01 and CH-02 run toward the sea. CH-02's bag lies open on a towel on the beach,
+        the sandwich showing at the top. CH-03 stays behind and looks at the bag.
+
+  - page: 6
+    sentences:
+      - The sea is blue and cold.
+      - Kim and Ben swim and play.
+      - And Dot digs in the sand.
+    vocab: [sea, dig, sand]
+    image:
+      id: L1-B04-p06
+      brief: >-
+        Must show the twist first: in the front of the picture CH-03 is digging a hole in the
+        sand and dropping the sandwich into it. Far away in the sea, CH-01 and CH-02 swim and
+        splash and don't see her.
+
+  - page: 7
+    sentences:
+      - Then Ben is very hungry.
+      - He looks in his bag.
+      - '"Where is my sandwich?"'
+    vocab: [hungry]
+    image:
+      id: L1-B04-p07
+      brief: >-
+        CH-02, wet from swimming, holds his empty bag upside down. Nothing falls out. CH-01
+        looks too. Behind them CH-03 lies on a small hill of fresh sand, looking innocent.
+
+  - page: 8
+    sentences:
+      - '"Is it the bird?" says Kim.'
+      - A big bird is by the sea.
+      - No, the bird has a fish.
+    vocab: [sea]
+    image:
+      id: L1-B04-p08
+      brief: >-
+        A big white bird (a gull) stands on a rock by the sea with a fish in its beak.
+        CH-01 points at it. CH-02 looks at the bird, then shakes his head.
+
+  - page: 9
+    sentences:
+      - Dot digs again.
+      - '"Not now, Dot!" says Ben.'
+      - '"I am hungry!"'
+    vocab: [dig, hungry]
+    image:
+      id: L1-B04-p09
+      brief: >-
+        CH-03 digs hard in the hill of fresh sand from page 7, sand flying. CH-02 sits
+        on the towel holding his tummy, cross. CH-01 starts to look at what CH-03 is doing.
+
+  - page: 10
+    sentences:
+      - Dot digs a big hole.
+      - There is something in the hole!
+    vocab: [dig]
+    image:
+      id: L1-B04-p10
+      brief: >-
+        Close-up: a deep hole in the sand. CH-03's head is down in the hole. CH-01 and CH-02
+        lean over to look. At the bottom, a corner of the sandwich shows.
+
+  - page: 11
+    sentences:
+      - Dot has Ben's sandwich!
+      - '"Good dog, Dot!" says Ben.'
+    vocab: []
+    image:
+      id: L1-B04-p11
+      brief: >-
+        CH-03 comes out of the hole holding the sandwich in her mouth, tail wagging. CH-02
+        smiles, very happy, and holds out both hands. CH-01 claps.
+
+  - page: 12
+    sentences:
+      - Ben looks at his sandwich.
+      - But it is full of sand!
+    vocab: [sand]
+    image:
+      id: L1-B04-p12
+      brief: >-
+        Close-up of the sandwich in CH-02's hands: sand everywhere, in the bread and on the
+        cheese. CH-02 makes a face. CH-01 laughs behind her hand.
+
+  - page: 13
+    sentences:
+      - Ben is not hungry now.
+      - But Dot is hungry!
+      - Ben gives the sandwich to Dot.
+      - Dot is very happy at the beach.
+    vocab: [hungry, beach]
+    image:
+      id: L1-B04-p13
+      brief: >-
+        Wide view of the beach in late afternoon. CH-03 lies on the towel eating the sandy
+        sandwich, eyes closed, very happy. CH-01 and CH-02 laugh. The rebuilt sandcastle is
+        behind them. Hidden detail: CH-03 has one eye open, looking at the reader, as if
+        this was her plan all along.
