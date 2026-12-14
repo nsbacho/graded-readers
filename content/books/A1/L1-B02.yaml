@@ -1,0 +1,202 @@
+# Pilot book 2. Premise: on a sunny day Dot keeps bringing Kim's umbrella to the park.
+# Kim and Ben say no. The pictures show a cloud growing before the text mentions it.
+# Then it rains: Kim and Ben get wet, and Dot is dry under the umbrella.
+# Stats and status filled in by content/scripts/level_check.py --write.
+id: L1-B02
+schema_version: 1
+title: Dot and the Umbrella
+series: Kim, Ben and Dot
+level: A1
+status: level-checked
+
+stats:
+  word_count: 180
+  pages: 12
+  longest_sentence: 7
+  coverage: 100.0
+
+allowed_off_list:
+  - word: Kim
+    reason: Character name (CH-01).
+  - word: Ben
+    reason: Character name (CH-02).
+  - word: Dot
+    reason: Character name (CH-03).
+
+target_words:
+  - word: sunny
+    pos: adjective
+    definition: With a lot of sun. The sky is blue.
+    pages: [1, 2, 5, 6, 7, 12]
+  - word: umbrella
+    pos: noun
+    definition: You hold it over your head. It stops the rain.
+    pages: [2, 3, 4, 5, 10, 11, 12]
+  - word: cloud
+    pos: noun
+    definition: A white or grey thing in the sky. Rain comes from it.
+    pages: [6, 7, 12]
+  - word: rain
+    pos: noun
+    definition: Water that comes down from the sky.
+    pages: [3, 8, 12]
+  - word: wet
+    pos: adjective
+    definition: With water on it. Not dry.
+    pages: [8, 9, 10]
+
+pages:
+  - page: 1
+    sentences:
+      - It is a sunny day.
+      - Kim and Ben go to the park.
+      - Dot goes too.
+    vocab: [sunny]
+    image:
+      id: L1-B02-p01
+      brief: >-
+        ST-03, the park entrance. Bright sun in a clear blue sky. CH-01 and CH-02 walk in,
+        CH-01 carrying a kite and CH-02 carrying a ball and a lunch bag. Behind them CH-03
+        trots along with a closed red umbrella in her mouth. They have not seen it.
+        Far away on the edge of the sky, one very small grey cloud.
+
+  - page: 2
+    sentences:
+      - Dot has Kim's umbrella.
+      - '"No, Dot!" says Kim.'
+      - '"It is sunny!"'
+    vocab: [umbrella, sunny]
+    image:
+      id: L1-B02-p02
+      brief: >-
+        CH-01 turns round and points at CH-03, who holds the closed red umbrella in her mouth
+        and wags her tail. Big sun in the sky. The small grey cloud is still far away but a
+        little bigger than on page 1.
+
+  - page: 3
+    sentences:
+      - Kim puts the umbrella under a tree.
+      - '"Look at the sun, Dot."'
+      - '"No rain today!"'
+    vocab: [umbrella, rain]
+    image:
+      id: L1-B02-p03
+      brief: >-
+        CH-01 leans the closed red umbrella against a tree and points up at the sun. CH-03 sits
+        and looks at the umbrella, not at the sun. The grey cloud is bigger now.
+
+  - page: 4
+    sentences:
+      - Kim and Ben play with the kite.
+      - The kite goes up, up, up.
+      - Look! Dot has the umbrella again.
+    vocab: [umbrella]
+    image:
+      id: L1-B02-p04
+      brief: >-
+        CH-01 and CH-02 fly the kite high in a blue sky, looking up and laughing. In the
+        corner, CH-03 pulls the red umbrella out from under the tree. The grey cloud is now
+        clearly coming closer, near the kite.
+
+  - page: 5
+    sentences:
+      - '"No, Dot!" says Ben.'
+      - '"It is sunny."'
+      - '"We don''t need an umbrella!"'
+    vocab: [sunny, umbrella]
+    image:
+      id: L1-B02-p05
+      brief: >-
+        CH-02 holds the kite string with one hand and shakes a finger at CH-03 with the other.
+        CH-03 sits holding the red umbrella and looks up at the sky. Half the sky is now grey.
+        The sun is still out on the other side.
+
+  - page: 6
+    sentences:
+      - Kim and Ben play with the ball.
+      - Ben is hot.
+      - '"I like sunny days!" he says.'
+      - Ben does not see the cloud.
+    vocab: [sunny, cloud]
+    image:
+      id: L1-B02-p06
+      brief: >-
+        CH-01 and CH-02 kick the ball on the grass, faces red and happy. CH-02's lunch bag
+        sits open on the grass with a sandwich in it. A big dark grey cloud now covers the sun.
+        CH-03 sits next to the red umbrella, pushing it open with her nose.
+
+  - page: 7
+    sentences:
+      - Look at the sky!
+      - It is not sunny now.
+      - There is a big black cloud.
+    vocab: [sunny, cloud]
+    image:
+      id: L1-B02-p07
+      brief: >-
+        Wide view of the park. CH-01 and CH-02 stop and look up, mouths open. The whole sky is
+        one big black cloud. The first drops of rain start to fall. CH-03 sits under the open
+        red umbrella.
+
+  - page: 8
+    sentences:
+      - Rain! Rain! Rain!
+      - Kim is wet.
+      - Ben is wet.
+    vocab: [rain, wet]
+    image:
+      id: L1-B02-p08
+      brief: >-
+        Heavy rain. CH-01 and CH-02 stand in the rain, hair and clothes very wet, water
+        dripping from their noses. Funny, not sad.
+
+  - page: 9
+    sentences:
+      - The kite is wet.
+      - The ball is wet.
+      - And Ben's sandwich is wet!
+    vocab: [wet]
+    image:
+      id: L1-B02-p09
+      brief: >-
+        Close-up: the wet kite lies on the grass, the ball sits in water, and CH-02 holds up a
+        soggy, dripping sandwich with a sad face. Rain keeps falling.
+
+  - page: 10
+    sentences:
+      - Where is Dot?
+      - Dot is under the umbrella.
+      - Dot is not wet!
+    vocab: [umbrella, wet]
+    image:
+      id: L1-B02-p10
+      brief: >-
+        CH-03 sits under the open red umbrella on the grass, completely dry and happy. Rain
+        falls all around the umbrella. CH-01 and CH-02 stare at her in the background.
+
+  - page: 11
+    sentences:
+      - Kim and Ben laugh.
+      - '"Good dog, Dot!"'
+      - They all sit under the umbrella.
+    vocab: [umbrella]
+    image:
+      id: L1-B02-p11
+      brief: >-
+        CH-01, CH-02 and CH-03 squeeze together under the red umbrella in the rain, laughing.
+        CH-03 sits in the middle, proud.
+
+  - page: 12
+    sentences:
+      - Then the rain stops.
+      - The black cloud goes away.
+      - It is sunny again.
+      - Look! Dot has the umbrella.
+      - '"Yes, Dot!" say Kim and Ben.'
+    vocab: [rain, cloud, sunny, umbrella]
+    image:
+      id: L1-B02-p12
+      brief: >-
+        The sun is back and the black cloud is gone. CH-01 and CH-02, still a bit wet, smile.
+        CH-03 holds the closed red umbrella in her mouth again. Far away on the edge of the
+        sky, one very small grey cloud, like on page 1.
