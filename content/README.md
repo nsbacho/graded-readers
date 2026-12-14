@@ -7,7 +7,8 @@ content/
   books/<level>/<id>.yaml   one file per book, e.g. books/A1/L1-B03.yaml
   schema/                   book.schema.yaml (JSON Schema, written in YAML)
   wordlists/                A1.csv vocabulary list and its sources (see wordlists/README.md)
-  scripts/                  validate.py, build_wordlist.py (and the level check, coming next)
+  scripts/                  validate.py, level_check.py, build_wordlist.py
+  tests/                    tests for the scripts
 ```
 
 ## Validate books
@@ -23,6 +24,55 @@ pages numbered 1..n, `stats.pages`, image IDs (`<id>-pNN`), and that each target
 word's `pages` match the pages whose `vocab` tags it. It exits 1 on any failure.
 Language checks (wordlist, sentence length, coverage, 3+ uses of each target word)
 are the level check's job.
+
+## Level check
+
+```
+python content/scripts/level_check.py                 # all books
+python content/scripts/level_check.py <file>...       # specific files
+python content/scripts/level_check.py --write <file>  # also fill in stats and status
+```
+
+It runs `validate.py` first, then for each book:
+
+- **Off-list words.** Every word is reduced to its base form (`runs` → `run`,
+  `went` → `go`, `bigger` → `big`, `don't` → `do` + `not`) and looked up in
+  `wordlists/<level>.csv`. Words that aren't there and aren't in the book's
+  `allowed_off_list` fail. Allowed entries also cover their inflections (`meow` covers `meows`).
+- **Sentence length.** Fails if any sentence is longer than the limit. Reports the
+  longest sentence and how many sentences there are of each length.
+- **Coverage.** % of running words that are on the list. Allowed words count as
+  off-list, except names: allowed entries written with a capital letter (`Kim`) are
+  left out of the count, so a book isn't penalised for its characters.
+- **Target words.** Each must be used at least 3 times (any form counts), and each
+  page's `vocab` tags must match the pages where target words really appear.
+- **Stats.** `word_count`, `longest_sentence` and `coverage` in the file must match
+  the text. `--write` fills them in and moves `status` from `draft` to
+  `level-checked` when the book passes (or back to `draft` when it fails). It never
+  sets `reviewed` or `published`.
+
+A contraction (`don't`) or hyphenated word (`T-shirt`) counts as one word. Numbers
+written as digits count as on-list.
+
+Thresholds for A1 (in `THRESHOLDS` at the top of `level_check.py`):
+
+| Check | A1 limit |
+|---|---|
+| Longest sentence | 10 words |
+| Coverage | at least 95% |
+| Uses of each target word | at least 3 |
+
+Base forms come from a small built-in rule set plus a table of irregular forms, so
+results are the same on every machine with no downloads. Suffix rules respect part
+of speech: `bigger` → `big` works because `big` is an adjective, but `hammer` is
+not read as `ham` + `-er`. The list's own parts of speech matter: CEFR-J A1 has
+`try` only as a noun, so `tried` is flagged.
+
+## CI
+
+`.github/workflows/content-check.yml` runs on every PR that touches `content/`:
+wordlist up to date, script tests, `validate.py`, then `level_check.py`. Any failure
+fails the PR.
 
 ## Book status
 

@@ -1,18 +1,18 @@
 # Hand-made example book showing the schema. Not one of the pilot books.
 # Character IDs (tmp-girl, tmp-cat, tmp-dog) are placeholders until the series bible is approved.
-# Not yet run through the level check, so status is draft and coverage is null.
+# Stats and status filled in by content/scripts/level_check.py --write.
 id: L1-B00
 schema_version: 1
 title: Where Is the Cat?
 series: Example
 level: A1
-status: draft
+status: level-checked
 
 stats:
   word_count: 89
   pages: 8
   longest_sentence: 8
-  coverage: null
+  coverage: 98.8
 
 allowed_off_list:
   - word: Mia
