@@ -34,7 +34,7 @@ target_words:
     pages: [2, 3, 4, 5, 10, 11, 12]
   - word: cloud
     pos: noun
-    definition: A white or grey thing in the sky. Rain comes from it.
+    definition: A white or gray thing in the sky. Rain comes from it.
     pages: [6, 7, 12]
   - word: rain
     pos: noun
@@ -58,7 +58,7 @@ pages:
         ST-03, the park entrance. Bright sun in a clear blue sky. CH-01 and CH-02 walk in,
         CH-01 carrying a kite and CH-02 carrying a ball and a lunch bag. Behind them CH-03
         trots along with a closed red umbrella in her mouth. They have not seen it.
-        Far away on the edge of the sky, one very small grey cloud.
+        Far away on the edge of the sky, one very small gray cloud.
 
   - page: 2
     sentences:
@@ -70,7 +70,7 @@ pages:
       id: L1-B02-p02
       brief: >-
         CH-01 turns round and points at CH-03, who holds the closed red umbrella in her mouth
-        and wags her tail. Big sun in the sky. The small grey cloud is still far away but a
+        and wags her tail. Big sun in the sky. The small gray cloud is still far away but a
         little bigger than on page 1.
 
   - page: 3
@@ -83,7 +83,7 @@ pages:
       id: L1-B02-p03
       brief: >-
         CH-01 leans the closed red umbrella against a tree and points up at the sun. CH-03 sits
-        and looks at the umbrella, not at the sun. The grey cloud is bigger now.
+        and looks at the umbrella, not at the sun. The gray cloud is bigger now.
 
   - page: 4
     sentences:
@@ -95,7 +95,7 @@ pages:
       id: L1-B02-p04
       brief: >-
         CH-01 and CH-02 fly the kite high in a blue sky, looking up and laughing. In the
-        corner, CH-03 pulls the red umbrella out from under the tree. The grey cloud is now
+        corner, CH-03 pulls the red umbrella out from under the tree. The gray cloud is now
         clearly coming closer, near the kite.
 
   - page: 5
@@ -108,7 +108,7 @@ pages:
       id: L1-B02-p05
       brief: >-
         CH-02 holds the kite string with one hand and shakes a finger at CH-03 with the other.
-        CH-03 sits holding the red umbrella and looks up at the sky. Half the sky is now grey.
+        CH-03 sits holding the red umbrella and looks up at the sky. Half the sky is now gray.
         The sun is still out on the other side.
 
   - page: 6
@@ -122,7 +122,7 @@ pages:
       id: L1-B02-p06
       brief: >-
         CH-01 and CH-02 kick the ball on the grass, faces red and happy. CH-02's lunch bag
-        sits open on the grass with a sandwich in it. A big dark grey cloud now covers the sun.
+        sits open on the grass with a sandwich in it. A big dark gray cloud now covers the sun.
         CH-03 sits next to the red umbrella, pushing it open with her nose.
 
   - page: 7
@@ -199,4 +199,4 @@ pages:
       brief: >-
         The sun is back and the black cloud is gone. CH-01 and CH-02, still a bit wet, smile.
         CH-03 holds the closed red umbrella in her mouth again. Far away on the edge of the
-        sky, one very small grey cloud, like on page 1.
+        sky, one very small gray cloud, like on page 1.
