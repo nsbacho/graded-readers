@@ -21,5 +21,8 @@ npm run build    # static site in app/dist
 - `#/`: list of books
 - `#/<book id>/<page>`: one page of a book. The picture is a placeholder box showing the page's image brief.
   Back/Next buttons and the arrow keys turn pages.
+  Tap-a-word: the book's target words are highlighted on every page (also in plural form, e.g. "hats").
+  Tapping one opens a card with the word and its `definition` from `target_words`. Other words are
+  plain text, because the book files only define target words.
 
-Not built yet: tap-a-word vocabulary, audio, exercises, progress, Credits page.
+Not built yet: audio, exercises, progress, Credits page.
