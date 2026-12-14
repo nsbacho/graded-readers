@@ -33,8 +33,8 @@ allowed:
     cefrj: "61 (A1.3)"
     note: "We also allow its negative (CEFR-J B1.1)."
   - id: past-simple
-    name: "Past simple, affirmative only: was / were and common verbs"
-    example: "Ben was sad. He looked in the garden."
+    name: "Past simple, affirmative only: was / were, regular and irregular verbs"
+    example: "Ben was sad. He looked in the garden. Dot went home."
     cefrj: "64, 65 (A1.3)"
     note: "Negatives and questions ('didn't', 'Did you...?') are A2.1, see below."
   - id: can
