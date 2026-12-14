@@ -19,6 +19,7 @@ npm run build    # static site in app/dist
 ## Screens
 
 - `#/`: list of books
+- `#/credits`: Credits page (CEFR-J citations, a note that stories and definitions are original, and the app version). Linked from the bottom of the book list.
 - `#/<book id>/<page>`: one page of a book. The picture is a placeholder box showing the page's image brief.
   Back/Next buttons and the arrow keys turn pages.
   Tap-a-word: the book's target words are highlighted on every page (also in plural form, e.g. "hats").
@@ -38,4 +39,16 @@ Target words stay tappable while the page is read.
 The audio source sits behind the `ReadAloudSource` interface (`types.ts`), so recorded audio can
 replace text-to-speech later by adding a new source and changing one line in `useReadAloud.ts`.
 
-Not built yet: recorded audio, exercises, progress, Credits page.
+Not built yet: recorded audio, exercises, progress.
+
+## Versioning
+
+The app version lives in `app/package.json` and is shown on the Credits page (read at build time).
+Book files have their own `schema_version`, which changes only with the schema.
+
+- Stay on 0.x until Nick calls the app launch-ready (then 1.0.0).
+- Bump the minor version for each new app feature (0.3.0 → 0.4.0), the patch for fixes (0.3.0 → 0.3.1).
+- Make the bump in the feature's own PR. After it merges, tag the merge commit `vX.Y.Z` and
+  create a GitHub release with a one-line summary.
+
+History: 0.1.0 reading screen, 0.2.0 tap-a-word, 0.3.0 read-along (and the Credits page).

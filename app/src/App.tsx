@@ -20,6 +20,7 @@ function useHash(): string {
 
 export function App() {
   const [, id, pageParam] = useHash().split("/");
+  if (id === "credits") return <Credits />;
   const book = books.find((b) => b.id === id);
   if (!book) return <BookList />;
   const index = Math.min(Math.max(Number(pageParam) || 1, 1), book.pages.length) - 1;
@@ -42,6 +43,34 @@ function BookList() {
           </li>
         ))}
       </ul>
+      <footer>
+        <a href="#/credits">Credits</a>
+      </footer>
+    </main>
+  );
+}
+
+function Credits() {
+  return (
+    <main className="credits">
+      <header>
+        <a href="#/">← Books</a>
+        <h1>Credits</h1>
+      </header>
+
+      <p>The stories and word meanings in this app are original. They were written for this project.</p>
+
+      <h2>Word and grammar levels</h2>
+      <p>
+        Vocabulary levels based on the CEFR-J Wordlist Version 1.5, compiled by Yukio Tono, Tokyo
+        University of Foreign Studies. <a href="http://www.cefr-j.org/">http://www.cefr-j.org/</a>
+      </p>
+      <p>
+        Grammar levels based on the CEFR-J Grammar Profile, compiled by Yukio Tono, Tokyo
+        University of Foreign Studies. <a href="http://www.cefr-j.org/">http://www.cefr-j.org/</a>
+      </p>
+
+      <p className="version">Version {__APP_VERSION__}</p>
     </main>
   );
 }
