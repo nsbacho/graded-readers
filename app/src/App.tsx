@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import books from "virtual:books";
 import type { Book } from "./book";
+import { ReadAlongText } from "./readAloud/ReadAlongText";
+import { useReadAloud } from "./readAloud/useReadAloud";
 
 // Routes live in the URL hash so the static site needs no server setup:
 //   #/                 book list
@@ -46,6 +48,7 @@ function BookList() {
 function Reader({ book, index }: { book: Book; index: number }) {
   const page = book.pages[index];
   const last = book.pages.length - 1;
+  const readAloud = useReadAloud(page.sentences, `${book.id}/${index}`);
   const go = (i: number) => {
     window.location.hash = `#/${book.id}/${i + 1}`;
   };
@@ -71,11 +74,18 @@ function Reader({ book, index }: { book: Book; index: number }) {
         <p>{page.image.brief}</p>
       </figure>
 
-      <div className="text">
-        {page.sentences.map((s, i) => (
-          <p key={i}>{s}</p>
-        ))}
-      </div>
+      {readAloud.available && (
+        <button
+          className={`play${readAloud.playing ? " playing" : ""}`}
+          onClick={readAloud.playing ? readAloud.stop : readAloud.play}
+          aria-label={readAloud.playing ? "Stop reading" : "Read this page aloud"}
+        >
+          <span aria-hidden="true">{readAloud.playing ? "■" : "▶"}</span>
+          {readAloud.playing ? "Stop" : "Play"}
+        </button>
+      )}
+
+      <ReadAlongText sentences={page.sentences} position={readAloud.position} />
 
       <nav>
         <button onClick={() => go(index - 1)} disabled={index === 0}>

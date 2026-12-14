@@ -36,3 +36,15 @@ a { color: #1a5fb4; }
   background: #1a5fb4; color: #fff; cursor: pointer;
 }
 .reader nav button:disabled { background: #ccc; border-color: #ccc; cursor: default; }
+
+/* Read-along */
+.play {
+  display: inline-flex; align-items: center; gap: 12px; margin: 0 0 16px;
+  font-size: 1.5rem; font-weight: 600; padding: 14px 32px; min-height: 64px;
+  border: none; border-radius: 999px; background: #26a269; color: #fff; cursor: pointer;
+}
+.play span { font-size: 1.3rem; }
+.play.playing { background: #c64600; }
+.play:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 3px; }
+.text p.reading { background: #fff4c2; border-radius: 6px; box-shadow: 0 0 0 4px #fff4c2; }
+.text .spoken { background: #f6c945; border-radius: 4px; box-shadow: 0 0 0 2px #f6c945; }
