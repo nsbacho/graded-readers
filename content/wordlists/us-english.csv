@@ -1,0 +1,26 @@
+british,american,level,note
+colour,color,fail,spelling
+favourite,favorite,fail,spelling
+grey,gray,fail,spelling
+neighbour,neighbor,fail,spelling
+theatre,theater,fail,spelling
+programme,program,fail,spelling
+practise,practice,fail,spelling (US uses practice for the verb too)
+jewellery,jewelry,fail,spelling
+aeroplane,airplane,fail,spelling
+yoghurt,yogurt,fail,spelling
+maths,math,fail,word
+mum,mom,fail,word
+mummy,mommy,fail,word
+biscuit,cookie,fail,word
+trousers,pants,fail,word
+autumn,fall,fail,word
+sweets,candy,fail,word
+rubber,eraser,fail,word (the school object)
+holiday,vacation,warn,"word, unless it means a festival day"
+flat,apartment,warn,"word, when it means a home (flat as an adjective is fine)"
+football,soccer,warn,"word, unless it means American football"
+shop,store,warn,"word, when it is a noun (to shop is fine)"
+post,mail,warn,"word, when it means letters"
+mobile,cell phone,warn,word
+toilet,bathroom,warn,"word, when it means the room"

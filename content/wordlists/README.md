@@ -14,6 +14,7 @@ into these files.
 |---|---|
 | `A1.csv` | The list. Generated, do not edit by hand. |
 | `sources/cefrj-vocabulary-profile-1.5.csv` | CEFR-J Wordlist 1.5, unchanged copy. The A1 rows are used. |
+| `us-english.csv` | British words and spellings the level check rejects (or warns about) because the series uses American English, with the American word to use. Our own list; edit by hand. |
 | `sources/project-additions.csv` | Our own child-friendly topic words (animals, toys, school things, story words) that CEFR-J puts above A1 or leaves out. Edit this file to add or remove words. |
 
 Rebuild after changing a source:

@@ -55,7 +55,7 @@ class CommonA1Sentences(unittest.TestCase):
     """Everyday A1 sentences the parser must not flag."""
 
     OK = [
-        "I think it is in the garden.", "When Ben is hungry, he eats.", "Kim wants Ben to come.",
+        "I think it is in the yard.", "When Ben is hungry, he eats.", "Kim wants Ben to come.",
         "Let's go to the park!", "Who is that?", "Kim and Ben are sitting under the tree.",
         "Ben has a red hat.", "Dot is the smallest dog.", "Kim is happy because it is sunny.",
         "He was hungry.", "She looked in the box.", "What is Dot doing?", "Ben puts on his coat.",

@@ -57,6 +57,11 @@ It runs `validate.py` first, then for each book:
   Exception: be + a state word listed under the passive rule's `state_adjectives`
   (`The door is closed.`) passes, but prints a `review:` note so the reviewer can
   confirm it describes a state.
+- **American English.** The series uses American English. Words and spellings in
+  `wordlists/us-english.csv` (`colour`, `grey`, `mum`, ...) fail in sentences and
+  target-word definitions, with the American word to use instead. Rows marked `warn`
+  (`holiday`, `shop`, ...) only warn, because they are fine in some meanings.
+  `has got` / `have got` fails: write `has` / `have` (`Ben has a hat.`).
 - **Stats.** `word_count`, `longest_sentence` and `coverage` in the file must match
   the text. `--write` fills them in and moves `status` from `draft` to
   `level-checked` when the book passes (or back to `draft` when it fails). It never

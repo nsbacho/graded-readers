@@ -48,6 +48,26 @@ THRESHOLDS = {
     },
 }
 WORDLISTS = {"A1": CONTENT / "wordlists" / "A1.csv"}
+US_ENGLISH = CONTENT / "wordlists" / "us-english.csv"  # British -> American words and spellings
+HAVE_GOT_RE = re.compile(r"\b(have|has|had|haven't|hasn't|'ve|'s)\s+(not\s+)?got\b", re.I)
+
+
+def load_us_english() -> dict[str, dict]:
+    with US_ENGLISH.open(newline="", encoding="utf-8") as f:
+        return {row["british"].lower(): row for row in csv.DictReader(f)}
+
+
+def british_words(text: str, uk: dict[str, dict]) -> list[dict]:
+    """Rows of us-english.csv for British words in the text (any inflection: colours -> colour)."""
+    found = []
+    for tok in tokens(text):
+        for piece in parts(tok):
+            low = piece.lower()
+            for base in [low] + [b for b, _ in base_candidates(low)]:
+                if base in uk and uk[base] not in found:
+                    found.append(uk[base])
+                    break
+    return found
 
 # ---------------------------------------------------------------------------
 # Wordlist
@@ -256,6 +276,20 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     sentence_lengths: list[tuple[int, int, str]] = []  # (words, page, sentence)
     running = covered = names = 0
 
+    uk = load_us_english()
+    us_fails: list[str] = []
+    us_warns: list[str] = []
+
+    def us_check(text: str, where: str) -> None:
+        for row in british_words(text, uk):
+            msg = f"American English: '{row['british']}' {where}, use '{row['american']}' ({row['note']}): {text}"
+            (us_fails if row["level"] == "fail" else us_warns).append(msg)
+        for m in HAVE_GOT_RE.finditer(text):
+            us_fails.append(f"American English: '{m.group(0)}' {where}, use 'has' / 'have' (e.g. 'Ben has a hat'): {text}")
+
+    for t in book["target_words"]:
+        us_check(t["definition"], f"in the definition of '{t['word']}'")
+
     grammar = GrammarCheck(level)
     grammar_fails: list[str] = []
     grammar_notes: list[str] = []
@@ -265,6 +299,7 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
         for sentence in page["sentences"]:
             for rule_id, match in grammar.issues(sentence):
                 grammar_fails.append(f"grammar: {grammar.name(rule_id)} [{rule_id}] on page {n}: '{match}' in: {sentence}")
+            us_check(sentence, f"on page {n}")
             for note in grammar.notes(sentence):
                 grammar_notes.append(f"page {n}: {note}. Sentence: {sentence}")
             toks = tokens(sentence)
@@ -311,8 +346,9 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     for words, n, s in too_long:
         fail.append(f"sentence over {th['max_sentence_words']} words ({words}) on page {n}: {s}")
 
-    # --- grammar
-    fail += grammar_fails
+    # --- grammar and American English
+    fail += grammar_fails + us_fails
+    warn += us_warns
 
     # --- coverage
     if coverage < th["min_coverage"]:

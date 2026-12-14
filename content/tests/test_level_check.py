@@ -75,6 +75,17 @@ class Book(unittest.TestCase):
         self.assertFalse(passed)
         self.assertTrue(any("[past-continuous] on page 7" in line for line in lines), "\n".join(lines))
 
+    def test_british_spelling_fails(self):
+        passed, lines = self.check(lambda t: t.replace("It is a coat.", "It is a grey coat."))
+        self.assertFalse(passed)
+        self.assertTrue(any("use 'gray'" in line for line in lines), "\n".join(lines))
+
+    def test_have_got_fails_but_have_passes(self):
+        passed, lines = self.check(lambda t: t.replace("This is her cat.", "She has got a cat."))
+        self.assertTrue(any("'has got'" in line and "American English" in line for line in lines), "\n".join(lines))
+        passed, lines = self.check(lambda t: t.replace("This is her cat.", "She has a cat."))
+        self.assertFalse(any("American English" in line for line in lines), "\n".join(lines))
+
     def test_stale_stats_fail(self):
         passed, lines = self.check(lambda t: t.replace("word_count: 89", "word_count: 90"))
         self.assertFalse(passed)
