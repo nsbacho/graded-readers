@@ -54,6 +54,9 @@ It runs `validate.py` first, then for each book:
   try a sentence: `python content/scripts/grammar.py "It will rain."`. A parser can be
   wrong: if it flags a sentence that is fine, reword it or fix the detector, and say
   which in the PR. Idioms, word order and the like are on the PR template checklist.
+  Exception: be + a state word listed under the passive rule's `state_adjectives`
+  (`The door is closed.`) passes, but prints a `review:` note so the reviewer can
+  confirm it describes a state.
 - **Stats.** `word_count`, `longest_sentence` and `coverage` in the file must match
   the text. `--write` fills them in and moves `status` from `draft` to
   `level-checked` when the book passes (or back to `draft` when it fails). It never

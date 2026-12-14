@@ -64,6 +64,10 @@ allowed:
     name: "Adjectives, very / too / really, always / never, and -er / -est forms"
     example: "Dot is very small. Ben is the hungriest."
     cefrj: "32, 33, 35, 38, 40 (A1.1-A1.3)"
+  - id: state-adjectives
+    name: "be + a state word like closed / broken / lost (see passive's state_adjectives), with no 'by ...'"
+    example: "The door is closed. Ben is lost."
+    note: "Allowed by Nick 2026-12-14. The level check prints a review note for each one."
   - id: to-and-ing
     name: "want / like + to or -ing"
     example: "Kim wants a pencil. Ben likes eating. Dot wants to play."
@@ -112,8 +116,14 @@ not_allowed:
     name: "Passives"
     example: "The hat was taken. The cake is made by Ben."
     cefrj: "73 (A1.2), 76 (A2.1), 75-85 (B1.2-B2.1)"
-    note: "CEFR-J puts the present passive at A1.2; we leave all passives out of A1 readers."
+    note: >-
+      CEFR-J puts the present passive at A1.2; we leave all passives out of A1 readers.
+      Exception (Nick, 2026-12-14): be + one of the state_adjectives below, with no
+      "by ...", is allowed because it describes a state ("The door is closed.").
+      The level check still prints a note so the reviewer can confirm it is a state.
     check: auto
+    state_adjectives: [closed, shut, locked, broken, lost, stuck, finished, gone, dressed,
+                       tired, bored, excited, scared, surprised, worried, interested]
   - id: other-modals
     name: "Modals other than can: could, should, must, may, might, would, shall, have to, need to"
     example: "You must be quiet. We have to go."
