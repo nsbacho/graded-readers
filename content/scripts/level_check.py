@@ -14,6 +14,7 @@ For each book it reports:
   - target words used fewer than MIN_TARGET_USES times
   - page vocab tags that don't match where target words really appear
   - stats in the file that don't match the text
+  - grammar the level doesn't allow (content/grammar/<level>.yaml, see grammar.py)
 
 Exits 1 if any book fails. The book must already pass validate.py (it is run first).
 
@@ -32,6 +33,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate import validate  # noqa: E402
+from grammar import GrammarCheck  # noqa: E402
 
 CONTENT = Path(__file__).resolve().parent.parent
 
@@ -254,9 +256,14 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     sentence_lengths: list[tuple[int, int, str]] = []  # (words, page, sentence)
     running = covered = names = 0
 
+    grammar = GrammarCheck(level)
+    grammar_fails: list[str] = []
+
     for page in book["pages"]:
         n = page["page"]
         for sentence in page["sentences"]:
+            for rule_id, match in grammar.issues(sentence):
+                grammar_fails.append(f"grammar: {grammar.name(rule_id)} [{rule_id}] on page {n}: '{match}' in: {sentence}")
             toks = tokens(sentence)
             sentence_lengths.append((len(toks), n, sentence))
             lowered = [t.lower() for t in toks]
@@ -300,6 +307,9 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     too_long = [s for s in sentence_lengths if s[0] > th["max_sentence_words"]]
     for words, n, s in too_long:
         fail.append(f"sentence over {th['max_sentence_words']} words ({words}) on page {n}: {s}")
+
+    # --- grammar
+    fail += grammar_fails
 
     # --- coverage
     if coverage < th["min_coverage"]:
@@ -355,6 +365,7 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     lines.append("sentence lengths: " + ", ".join(f"{k if k < 12 else '12+'}w x{v}" for k, v in sorted(dist.items())))
     if targets:
         lines.append("target words: " + ", ".join(f"{t['word']} x{target_uses[tw]}" for tw, t in targets.items()))
+    lines.append(f"grammar: {len(grammar_fails)} problem(s)" if grammar_fails else "grammar: ok")
     lines += [f"FAIL: {f}" if not f.startswith("    ") else f for f in fail]
     lines += [f"warn: {w}" for w in warn]
     return passed, lines

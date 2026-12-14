@@ -7,7 +7,8 @@ content/
   books/<level>/<id>.yaml   one file per book, e.g. books/A1/L1-B03.yaml
   schema/                   book.schema.yaml (JSON Schema, written in YAML)
   wordlists/                A1.csv vocabulary list and its sources (see wordlists/README.md)
-  scripts/                  validate.py, level_check.py, build_wordlist.py
+  grammar/                  A1.yaml grammar list and its source (see grammar/README.md)
+  scripts/                  validate.py, level_check.py, grammar.py, build_wordlist.py
   tests/                    tests for the scripts
 ```
 
@@ -46,6 +47,13 @@ It runs `validate.py` first, then for each book:
   left out of the count, so a book isn't penalised for its characters.
 - **Target words.** Each must be used at least 3 times (any form counts), and each
   page's `vocab` tags must match the pages where target words really appear.
+- **Grammar.** Each sentence is parsed with spaCy and checked against the
+  `not_allowed` items in `grammar/<level>.yaml` (passives, present perfect, will,
+  if-clauses, relative clauses, ...). Each flagged sentence fails, naming the rule and
+  the words that matched. Detectors are in `scripts/grammar.py`, one per rule id. To
+  try a sentence: `python content/scripts/grammar.py "It will rain."`. A parser can be
+  wrong: if it flags a sentence that is fine, reword it or fix the detector, and say
+  which in the PR. Idioms, word order and the like are on the PR template checklist.
 - **Stats.** `word_count`, `longest_sentence` and `coverage` in the file must match
   the text. `--write` fills them in and moves `status` from `draft` to
   `level-checked` when the book passes (or back to `draft` when it fails). It never
@@ -63,7 +71,8 @@ Thresholds for A1 (in `THRESHOLDS` at the top of `level_check.py`):
 | Uses of each target word | at least 3 |
 
 Base forms come from a small built-in rule set plus a table of irregular forms, so
-results are the same on every machine with no downloads. Suffix rules respect part
+vocabulary results are the same on every machine. The grammar check needs spaCy
+and its `en_core_web_sm` model, both pinned in `requirements.txt`. Suffix rules respect part
 of speech: `bigger` → `big` works because `big` is an adjective, but `hammer` is
 not read as `ham` + `-er`. The list's own parts of speech matter: CEFR-J A1 has
 `try` only as a noun, so `tried` is flagged.
@@ -71,7 +80,7 @@ not read as `ham` + `-er`. The list's own parts of speech matter: CEFR-J A1 has
 ## CI
 
 `.github/workflows/content-check.yml` runs on every PR that touches `content/`:
-wordlist up to date, script tests, `validate.py`, then `level_check.py`. Any failure
+wordlist up to date, script tests, `validate.py`, then `level_check.py` (which includes the grammar check). Any failure
 fails the PR.
 
 ## Book status

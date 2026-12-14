@@ -1,0 +1,182 @@
+# A1 grammar list: what grammar an A1 book may use.
+#
+# Approved by Nick 2026-12-14. The level check uses it (content/scripts/grammar.py).
+# See README.md for the source, licence and attribution.
+#
+# Based on the CEFR-J Grammar Profile (version 20180315), Tono Laboratory, TUFS.
+# `cefrj` gives the profile's item IDs and levels so each line can be traced.
+# Only the profile's own "CEFR-J Level" column is used, never its EGP column
+# (Cambridge English Grammar Profile).
+#
+# The profile was built from textbook frequency, so a few of its levels don't fit
+# children's readers. Where this list departs from it, `note` says so.
+#
+# check:  auto    the grammar check flags it in CI (spaCy parser)
+#         review  a person or AI reader checks it in the PR checklist
+
+level: A1
+source: CEFR-J Grammar Profile 20180315
+
+allowed:
+  - id: be-present
+    name: "be in the present: am / is / are, with not, and questions"
+    example: "Is it in the kitchen? No, it isn't."
+    cefrj: "1, 1-1, 2-2, 3-5, 10, 58, 58-1, 58-2 (A1.1-A1.3)"
+    note: "CEFR-J puts 'You are' at B1.1 and 'It is not' at B2.1; we allow them as plain forms of A1 'be'."
+  - id: present-simple
+    name: "Present simple, with don't / doesn't and do / does questions"
+    example: "Ben does not see the cloud."
+    cefrj: "59, 59-1, 59-2, 60 (A1.1-A1.2)"
+    note: "CEFR-J puts 'doesn't' at B1.1; we allow it to match 'don't' (A1.2)."
+  - id: present-continuous
+    name: "Present continuous"
+    example: "Dot is running to the tree."
+    cefrj: "61 (A1.3)"
+    note: "We also allow its negative (CEFR-J B1.1)."
+  - id: past-simple
+    name: "Past simple, affirmative only: was / were, regular and irregular verbs"
+    example: "Ben was sad. He looked in the garden. Dot went home."
+    cefrj: "64, 65 (A1.3)"
+    note: "Negatives and questions ('didn't', 'Did you...?') are A2.1, see below."
+  - id: can
+    name: "can / can't, and Can...? questions"
+    example: "Can you see my hat? I can't see it."
+    cefrj: "123, 123-2 (A1.2), 249 (A2.1)"
+  - id: imperatives
+    name: "Imperatives, Don't..., and Let's..."
+    example: "Look! Be quiet, please. Don't run! Let's go."
+    cefrj: "117 (A1.1), 120 (A1.3)"
+    note: "CEFR-J puts 'Don't...' at B1.1; we allow it, it is basic classroom language."
+  - id: there-is
+    name: "there is / there are, here is"
+    example: "There is a bird in the tree."
+    cefrj: "146 (A1.2), 149 (B1.1)"
+  - id: questions
+    name: "Yes/no questions and What / Where / Who / How / Why questions"
+    example: "Where is Dot? How old are you?"
+    cefrj: "196-2, 235, 239, 245, 246, 247 (A1.1-A1.3), 237 (B2.2)"
+    note: "CEFR-J puts 'Who...?' at B2.2; we allow it."
+  - id: pronouns-determiners
+    name: "Pronouns, my / your / his / her..., this / that / these / those, a / the / some / any / no"
+    example: "This is her cat. Those are my shoes."
+    cefrj: "6-8, 11-16, 24 (A1.1-A2.1), 12 (B1.2)"
+  - id: adjectives-adverbs
+    name: "Adjectives, very / too / really, always / never, and -er / -est forms"
+    example: "Dot is very small. Ben is the hungriest."
+    cefrj: "32, 33, 35, 38, 40 (A1.1-A1.3)"
+  - id: to-and-ing
+    name: "want / like + to or -ing"
+    example: "Kim wants a pencil. Ben likes eating. Dot wants to play."
+    cefrj: "88, 101, 103, 105, 112 (A1.1-A1.2)"
+  - id: linking
+    name: "and / but / or / so, and clauses with because / when / after / before"
+    example: "Kim is sad because her hat is in the tree."
+    cefrj: "150, 155, 161 (A1.1-A1.2)"
+  - id: think-clause
+    name: "I think / I know + clause, without 'that'"
+    example: "I think it is in the garden."
+    cefrj: "162 (A1.2)"
+  - id: phrasal-verbs
+    name: "Common verb + particle, when both words are on the A1 wordlist"
+    example: "Kim looks up. The cloud goes away."
+    cefrj: "55, 57 (A1.1-A1.2)"
+    note: "The vocabulary check already covers the words; idiomatic meanings are a review item."
+
+not_allowed:
+  - id: past-negative-question
+    name: "Past simple negatives and questions"
+    example: "Ben didn't see it. Did you find the hat?"
+    cefrj: "64-1, 65-1, 65-2 (A2.1)"
+    check: auto
+  - id: present-perfect
+    name: "Present perfect (simple and continuous)"
+    example: "Ben has eaten the sandwich."
+    cefrj: "62 (A2.1), 63 (B2.1)"
+    check: auto
+  - id: past-continuous
+    name: "Past continuous"
+    example: "Kim was running."
+    cefrj: "66 (A2.1)"
+    check: auto
+  - id: past-perfect
+    name: "Past perfect"
+    example: "Dot had taken the hat."
+    cefrj: "67 (B1.2)"
+    check: auto
+  - id: future
+    name: "Future with will / going to"
+    example: "It will rain. It's going to rain."
+    cefrj: "69, 122, 141 (A2.1-A2.2)"
+    check: auto
+  - id: passive
+    name: "Passives"
+    example: "The hat was taken. The cake is made by Ben."
+    cefrj: "73 (A1.2), 76 (A2.1), 75-85 (B1.2-B2.1)"
+    note: "CEFR-J puts the present passive at A1.2; we leave all passives out of A1 readers."
+    check: auto
+  - id: other-modals
+    name: "Modals other than can: could, should, must, may, might, would, shall, have to, need to"
+    example: "You must be quiet. We have to go."
+    cefrj: "124-142 (A2.1-B1.1)"
+    check: auto
+  - id: conditionals
+    name: "if-clauses"
+    example: "If it rains, we get wet."
+    cefrj: "156 (A2.1), 215 (B1.2)"
+    check: auto
+  - id: relative-clauses
+    name: "Relative clauses (who / which / that / where), including ones with the word left out"
+    example: "The dog that has the hat is Dot. The hat Ben lost is red."
+    cefrj: "172, 174, 179 (A1.1-A1.3), 173-185 (A2.1-B2.2)"
+    note: "CEFR-J puts some at A1; we leave them out, the readers use two short sentences instead."
+    check: auto
+  - id: noun-participles
+    name: "Participles after a noun, and participle clauses"
+    example: "The girl sitting under the tree. Running home, Kim fell."
+    cefrj: "169, 171 (A1.2-A1.3), 213 (B1.1)"
+    note: "CEFR-J puts some at A1; we leave them out for the same reason."
+    check: auto
+  - id: that-clause
+    name: "Verb + that + clause, and reported speech"
+    example: "Kim says that Dot is hungry."
+    cefrj: "152, 200 (A2.1-A2.2)"
+    check: auto
+  - id: indirect-question
+    name: "Indirect questions"
+    example: "Ben doesn't know where his hat is."
+    cefrj: "153, 202, 203 (A2.1-B1.1)"
+    check: auto
+  - id: more-most
+    name: "Comparatives and superlatives with more / most, and as ... as"
+    example: "It is more beautiful. It is as big as a dog."
+    cefrj: "37, 39, 41 (A2.1-B2.1)"
+    check: auto
+  - id: make-let
+    name: "make / let / have + someone + verb, tell / ask + someone + to"
+    example: "Kim lets Dot play. The teacher tells Ben to sit."
+    cefrj: "206, 209 (A2.1-B1.1)"
+    check: auto
+  - id: reflexive
+    name: "Reflexive pronouns and each other"
+    example: "Dot sees herself in the water."
+    cefrj: "23, 27 (B1.1-B1.2)"
+    check: auto
+  - id: used-to
+    name: "used to, be able to"
+    example: "Ben used to have a cat."
+    cefrj: "121, 140 (B1.1)"
+    check: auto
+
+review:
+  - id: idioms
+    name: "No idioms or figurative meanings, even with A1 words"
+    example: "It's raining cats and dogs. Ben is over the moon."
+  - id: word-order
+    name: "Natural, simple word order; no fronting or inversion for effect"
+    example: "Under the tree sat Ben."
+  - id: phrasal-meaning
+    name: "Phrasal verbs only with meanings a picture can show"
+    example: "OK: 'Kim looks up.' Not OK: 'Ben gives up.'"
+  - id: pronoun-reference
+    name: "Every he / she / it / they clearly points to one character on the page"
+    example: "Ben and Dot run. He is fast. (who is 'he'?)"

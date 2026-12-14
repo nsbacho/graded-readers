@@ -1,2 +1,6 @@
 PyYAML>=6.0
 jsonschema>=4.18
+# Grammar check. Pinned so every machine parses sentences the same way.
+spacy==3.8.7
+click>=8.1  # spaCy imports it, but newer typer releases no longer install it
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

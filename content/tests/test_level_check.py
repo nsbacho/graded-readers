@@ -70,6 +70,11 @@ class Book(unittest.TestCase):
         self.assertTrue(any("'behind' used 2 time(s)" in line for line in lines), "\n".join(lines))
         self.assertTrue(any("tagged on page(s) [6]" in line for line in lines), "\n".join(lines))
 
+    def test_disallowed_grammar_fails(self):
+        passed, lines = self.check(lambda t: t.replace("Mia is sad.", "Mia was crying."))
+        self.assertFalse(passed)
+        self.assertTrue(any("[past-continuous] on page 7" in line for line in lines), "\n".join(lines))
+
     def test_stale_stats_fail(self):
         passed, lines = self.check(lambda t: t.replace("word_count: 89", "word_count: 90"))
         self.assertFalse(passed)
