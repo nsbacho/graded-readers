@@ -1,6 +1,7 @@
 # A1 grammar list: what grammar an A1 book may use.
 #
-# DRAFT for Nick's approval. Nothing checks against this file yet.
+# Approved by Nick 2026-12-14. The level check uses it (content/scripts/grammar.py).
+# See README.md for the source, licence and attribution.
 #
 # Based on the CEFR-J Grammar Profile (version 20180315), Tono Laboratory, TUFS.
 # `cefrj` gives the profile's item IDs and levels so each line can be traced.

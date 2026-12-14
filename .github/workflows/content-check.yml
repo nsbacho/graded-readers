@@ -32,5 +32,5 @@ jobs:
         run: python -m unittest discover content/tests
       - name: Validate books (schema and structure)
         run: python content/scripts/validate.py
-      - name: Level check (wordlist, sentence length, coverage, target words)
+      - name: Level check (wordlist, sentence length, coverage, target words, grammar)
         run: python content/scripts/level_check.py
