@@ -54,6 +54,9 @@ It runs `validate.py` first, then for each book:
   try a sentence: `python content/scripts/grammar.py "It will rain."`. A parser can be
   wrong: if it flags a sentence that is fine, reword it or fix the detector, and say
   which in the PR. Idioms, word order and the like are on the PR template checklist.
+  Exception: be + a state word listed under the passive rule's `state_adjectives`
+  (`The door is closed.`) passes, but prints a `review:` note so the reviewer can
+  confirm it describes a state.
 - **American English.** The series uses American English. Words and spellings in
   `wordlists/us-english.csv` (`colour`, `grey`, `mum`, ...) fail in sentences and
   target-word definitions, with the American word to use instead. Rows marked `warn`

@@ -99,10 +99,34 @@ def future(doc):
             yield t.text
 
 
-def passive(doc):
+def _state_adjective(verb, state_adjectives: set[str]) -> bool:
+    """'The door is closed.': be + a participle on the list, with no 'by' agent and no other auxiliary."""
+    auxes = [c for c in verb.children if c.dep_ in ("aux", "auxpass")]
+    return (
+        verb.lower_ in state_adjectives
+        and len(auxes) == 1
+        and auxes[0].lemma_.lower() == "be"
+        and not any(c.dep_ == "agent" for c in verb.children)
+    )
+
+
+def passive(doc, state_adjectives=frozenset()):
+    seen = set()
     for t in doc:
-        if t.dep_ in ("auxpass", "nsubjpass", "csubjpass"):
-            yield _span(t.head)
+        if t.dep_ in ("auxpass", "nsubjpass", "csubjpass") and t.head.i not in seen:
+            seen.add(t.head.i)
+            if not _state_adjective(t.head, state_adjectives):
+                yield _span(t.head)
+
+
+def state_participles(doc, state_adjectives=frozenset()):
+    """Allowed, but noted for the reviewer: check the sentence describes a state."""
+    seen = set()
+    for t in doc:
+        if t.dep_ in ("auxpass", "nsubjpass", "csubjpass") and t.head.i not in seen:
+            seen.add(t.head.i)
+            if _state_adjective(t.head, state_adjectives):
+                yield _span(t.head)
 
 
 OTHER_MODALS = {"could", "should", "must", "may", "might", "would", "shall", "ought", "'d", "couldn't",
@@ -242,6 +266,8 @@ class GrammarCheck:
     def __init__(self, level: str):
         data = yaml.safe_load(GRAMMAR_LISTS[level].read_text(encoding="utf-8"))
         self.items = {item["id"]: item for item in data["not_allowed"] if item.get("check") == "auto"}
+        passive_item = next((i for i in data["not_allowed"] if i["id"] == "passive"), {})
+        self.state_adjectives = frozenset(w.lower() for w in passive_item.get("state_adjectives", []))
         missing = set(self.items) - set(DETECTORS)
         if missing:
             raise SystemExit(f"grammar list {level}: no detector for {sorted(missing)} in grammar.py")
@@ -249,12 +275,25 @@ class GrammarCheck:
     def name(self, rule_id: str) -> str:
         return self.items[rule_id]["name"]
 
+    def _doc(self, sentence: str):
+        return nlp()(sentence.replace("’", "'").replace("‘", "'"))
+
+    def notes(self, sentence: str) -> list[str]:
+        """Allowed structures a reviewer should still look at (they don't fail the book)."""
+        doc = self._doc(sentence)
+        return [
+            f"'{m}' is allowed as a state (like an adjective); check it isn't an action done by someone"
+            for m in state_participles(doc, self.state_adjectives)
+        ]
+
     def issues(self, sentence: str) -> list[tuple[str, str]]:
         """(rule id, matched words) for each disallowed structure in one sentence."""
-        doc = nlp()(sentence.replace("’", "'").replace("‘", "'"))
+        doc = self._doc(sentence)
         found: list[tuple[str, str]] = []
         for rule_id in self.items:
-            for match in DETECTORS[rule_id](doc):
+            detector = DETECTORS[rule_id]
+            matches = detector(doc, self.state_adjectives) if detector is passive else detector(doc)
+            for match in matches:
                 if (rule_id, match) not in found:
                     found.append((rule_id, match))
         return found
@@ -269,6 +308,8 @@ def main(argv: list[str]) -> int:
         print(("FAIL " if issues else "ok   ") + sentence)
         for rule_id, match in issues:
             print(f"     {rule_id}: '{match}' ({gc.name(rule_id)})")
+        for note in gc.notes(sentence):
+            print(f"     note: {note}")
     return 1 if bad else 0
 
 

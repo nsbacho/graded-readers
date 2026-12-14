@@ -39,6 +39,18 @@ class ListExamples(unittest.TestCase):
         self.assertEqual(auto - set(grammar.DETECTORS), set())
 
 
+class StateAdjectives(unittest.TestCase):
+    def test_state_is_allowed_with_a_note(self):
+        self.assertEqual(GC.issues("The door is closed."), [])
+        self.assertEqual(len(GC.notes("The door is closed.")), 1)
+
+    def test_passive_with_by_still_fails(self):
+        self.assertIn("passive", {r for r, _ in GC.issues("The door is closed by Ben.")})
+
+    def test_other_participles_still_fail(self):
+        self.assertIn("passive", {r for r, _ in GC.issues("The hat was taken.")})
+
+
 class CommonA1Sentences(unittest.TestCase):
     """Everyday A1 sentences the parser must not flag."""
 
