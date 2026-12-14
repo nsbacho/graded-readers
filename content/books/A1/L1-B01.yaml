@@ -1,0 +1,211 @@
+# Pilot book 1 of the A1 series "Kim, Ben and Dot".
+# Characters and places follow the series bible: CH-01 Kim, CH-02 Ben, CH-03 Dot, ST-01 Kim's house and garden.
+# Story shape: problem (lost hat) -> three tries (kitchen, garden, tree) -> twist (Dot has it) -> food joke.
+# The pictures show Dot with the hat from page 3 on, before the text does.
+# Stats and status filled in by content/scripts/level_check.py --write.
+id: L1-B01
+schema_version: 1
+title: Where Is Ben's Hat?
+series: Kim, Ben and Dot
+level: A1
+status: level-checked
+
+stats:
+  word_count: 185
+  pages: 12
+  longest_sentence: 9
+  coverage: 98.2
+
+allowed_off_list:
+  - word: Kim
+    reason: Character name (CH-01).
+  - word: Ben
+    reason: Character name (CH-02).
+  - word: Dot
+    reason: Character name (CH-03, the dog).
+  - word: woof
+    reason: Dot's sound, a series catchphrase. The picture shows Dot barking.
+  - word: oh
+    reason: Ben's catchphrase "Oh no!". Easy to understand from his face in the picture.
+
+target_words:
+  - word: hat
+    pos: noun
+    definition: A thing you put on your head.
+    pages: [1, 2, 3, 9, 11, 12]
+  - word: head
+    pos: noun
+    definition: The top part of your body. Your eyes and mouth are on it.
+    pages: [1, 11, 12]
+  - word: kitchen
+    pos: noun
+    definition: The room where you make food.
+    pages: [2, 4, 5]
+  - word: garden
+    pos: noun
+    definition: A place next to a house with grass, flowers and trees.
+    pages: [6, 7, 8]
+  - word: tree
+    pos: noun
+    definition: A very big plant. It has a lot of green leaves.
+    pages: [8, 9, 10]
+
+pages:
+  - page: 1
+    sentences:
+      - This is Ben.
+      - Ben has a new hat.
+      - It is red.
+      - He puts the hat on his head.
+    vocab: [hat, head]
+    image:
+      id: L1-B01-p01
+      brief: >-
+        Place: ST-01, by the blue front door. Who: CH-02 puts a new red hat on his head and smiles.
+        CH-01 claps. CH-03 sits at their feet and stares up at the hat, tail up. Must show: the red hat,
+        big and clear on CH-02's head. Feeling: happy.
+
+  - page: 2
+    sentences:
+      - Ben and Kim are in the kitchen.
+      - Ben puts his hat on the table.
+      - He eats a sandwich.
+    vocab: [hat, kitchen]
+    image:
+      id: L1-B01-p02
+      brief: >-
+        Place: ST-01, kitchen, big table by the window. Who: CH-02 sits at the table eating a big sandwich.
+        CH-01 sits next to him with a glass of milk. Must show: the kitchen (table, window, cupboard) and the
+        red hat on the table. Hidden detail: CH-03 is under the table with its nose up near the hat.
+        Feeling: calm.
+
+  - page: 3
+    sentences:
+      - '"Where is my hat?" says Ben.'
+      - '"Oh no!"'
+    vocab: [hat]
+    image:
+      id: L1-B01-p03
+      brief: >-
+        Place: ST-01, kitchen. Who: CH-02 points at the empty table, mouth open. CH-01 looks surprised.
+        Must show: the empty table where the hat was. Hidden detail: in the doorway, small and to one side,
+        CH-03 walks out of the room wearing the red hat. Feeling: surprised.
+
+  - page: 4
+    sentences:
+      - '"I have an idea!" says Kim.'
+      - '"Is it in the kitchen?"'
+    vocab: [kitchen]
+    image:
+      id: L1-B01-p04
+      brief: >-
+        Place: ST-01, kitchen. Who: CH-01 holds up one finger, smiling (her idea face). CH-02 still holds
+        half a sandwich. Must show: the whole kitchen, so the reader can see where they will look. Hidden
+        detail: CH-03 wearing the red hat peeks in at the window from the garden. Feeling: hopeful.
+
+  - page: 5
+    sentences:
+      - They look in the kitchen.
+      - Is it in the cupboard?
+      - No, it isn't.
+      - Is it on the chair?
+      - No, it isn't.
+    vocab: [kitchen]
+    image:
+      id: L1-B01-p05
+      brief: >-
+        Place: ST-01, kitchen. Who: CH-01 opens a cupboard full of cups and plates. CH-02 looks on a chair
+        and finds only a cushion. Must show: the kitchen, an open cupboard, a chair. Hidden detail: behind
+        them, CH-03 wearing the red hat walks past the open door. Feeling: busy.
+
+  - page: 6
+    sentences:
+      - '"Is it in the garden?" says Kim.'
+      - They run to the garden.
+    vocab: [garden]
+    image:
+      id: L1-B01-p06
+      brief: >-
+        Place: ST-01, garden: big tree, swing, small green gate. Who: CH-01 and CH-02 run out of the blue
+        door into the garden. Must show: the garden, wide and sunny. Hidden detail: CH-03 wearing the red
+        hat lies on the swing. Feeling: hopeful.
+
+  - page: 7
+    sentences:
+      - Is it in the flowers?
+      - No, it isn't.
+      - Is it in the grass?
+      - No, it isn't.
+      - It is not in the garden!
+    vocab: [garden]
+    image:
+      id: L1-B01-p07
+      brief: >-
+        Place: ST-01, garden, flower bed. Who: CH-02 kneels and looks in the flowers. CH-01 looks in the
+        grass, hands on her knees. Must show: the garden with red and yellow flowers. Hidden detail: CH-03
+        wearing the red hat sits behind the flowers, only the hat and ears showing. Feeling: puzzled.
+
+  - page: 8
+    sentences:
+      - '"There is a tree in the garden," says Ben.'
+      - '"Is it in the tree?"'
+    vocab: [garden, tree]
+    image:
+      id: L1-B01-p08
+      brief: >-
+        Place: ST-01, garden. Who: CH-02 points up at the big tree. CH-01 looks up too. Must show: the big
+        tree, large and in front, and the garden around it. Hidden detail: CH-03 wearing the red hat sits by
+        the green gate and watches them. Feeling: curious.
+
+  - page: 9
+    sentences:
+      - Kim looks up.
+      - There is a bird in the tree.
+      - There is a ball in the tree.
+      - But no hat!
+    vocab: [tree, hat]
+    image:
+      id: L1-B01-p09
+      brief: >-
+        Place: ST-01, garden, looking up into the big tree. Who: CH-01 stands on the swing and looks into
+        the branches. Must show: the tree, a small blue bird and an old yellow ball in its branches, no hat.
+        Hidden detail: at the bottom of the picture, CH-03 wearing the red hat walks under the swing.
+        Feeling: disappointed.
+
+  - page: 10
+    sentences:
+      - Ben sits under the tree.
+      - He is sad.
+      - '"Oh no!" says Ben.'
+    vocab: [tree]
+    image:
+      id: L1-B01-p10
+      brief: >-
+        Place: ST-01, garden. Who: CH-02 sits under the big tree, chin in his hands. CH-01 pats his arm.
+        Must show: the tree. Hidden detail: CH-03 wearing the red hat trots towards them, nearer than
+        before. Feeling: sad (gently, not upset).
+
+  - page: 11
+    sentences:
+      - '"Woof!"'
+      - Kim and Ben look at Dot.
+      - The hat is on Dot's head!
+    vocab: [hat, head]
+    image:
+      id: L1-B01-p11
+      brief: >-
+        Place: ST-01, garden, under the tree. Who: CH-03 stands in the centre for the first time, wearing
+        the red hat, tail up, very pleased. CH-01 and CH-02 stare, mouths open. Must show: the red hat on
+        CH-03's head, big and clear. Feeling: surprised.
+
+  - page: 12
+    sentences:
+      - Ben laughs and puts the hat on his head.
+      - '"Now where is my sandwich?" he says.'
+    vocab: [hat, head]
+    image:
+      id: L1-B01-p12
+      brief: >-
+        Place: ST-01, garden. Who: CH-02 laughs with the red hat back on his head. CH-01 laughs too.
+        Must show: the red hat on CH-02's head. Hidden detail: CH-03 licks its lips, with a few sandwich
+        crumbs on its nose and an empty plate beside it. Feeling: funny.
