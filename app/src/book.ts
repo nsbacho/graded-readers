@@ -7,6 +7,13 @@ export interface Page {
   image: { id: string; brief: string };
 }
 
+export interface TargetWord {
+  word: string;
+  pos: string;
+  definition: string;
+  pages: number[];
+}
+
 export interface Book {
   id: string;
   schema_version: 1;
@@ -14,5 +21,6 @@ export interface Book {
   series: string;
   level: string;
   status: "draft" | "level-checked" | "reviewed" | "published";
+  target_words: TargetWord[];
   pages: Page[];
 }

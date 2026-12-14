@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import books from "virtual:books";
-import type { Book } from "./book";
+import type { Book, TargetWord } from "./book";
 import { ReadAlongText } from "./readAloud/ReadAlongText";
 import { useReadAloud } from "./readAloud/useReadAloud";
+import { WordCard } from "./TapWords";
 
 // Routes live in the URL hash so the static site needs no server setup:
 //   #/                 book list
@@ -49,12 +50,15 @@ function Reader({ book, index }: { book: Book; index: number }) {
   const page = book.pages[index];
   const last = book.pages.length - 1;
   const readAloud = useReadAloud(page.sentences, `${book.id}/${index}`);
+  const [word, setWord] = useState<TargetWord | null>(null);
+  const closeWord = useCallback(() => setWord(null), []);
   const go = (i: number) => {
     window.location.hash = `#/${book.id}/${i + 1}`;
   };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (word) return; // the word card is open
       if (e.key === "ArrowRight" && index < last) go(index + 1);
       if (e.key === "ArrowLeft" && index > 0) go(index - 1);
     };
@@ -85,7 +89,12 @@ function Reader({ book, index }: { book: Book; index: number }) {
         </button>
       )}
 
-      <ReadAlongText sentences={page.sentences} position={readAloud.position} />
+      <ReadAlongText
+        sentences={page.sentences}
+        position={readAloud.position}
+        targets={book.target_words}
+        onTap={setWord}
+      />
 
       <nav>
         <button onClick={() => go(index - 1)} disabled={index === 0}>
@@ -98,6 +107,8 @@ function Reader({ book, index }: { book: Book; index: number }) {
           Next
         </button>
       </nav>
+
+      {word && <WordCard word={word} onClose={closeWord} />}
     </main>
   );
 }

@@ -21,6 +21,9 @@ npm run build    # static site in app/dist
 - `#/`: list of books
 - `#/<book id>/<page>`: one page of a book. The picture is a placeholder box showing the page's image brief.
   Back/Next buttons and the arrow keys turn pages.
+  Tap-a-word: the book's target words are highlighted on every page (also in plural form, e.g. "hats").
+  Tapping one opens a card with the word and its `definition` from `target_words`. Other words are
+  plain text, because the book files only define target words.
   The Play button reads the page aloud (see below).
 
 ## Read-along
@@ -30,8 +33,9 @@ one sentence at a time, highlighting the sentence and, where the voice reports w
 the word being spoken. Some voices (e.g. Chrome's online Google voices) don't report words; those
 fall back to sentence highlighting. It picks an American English voice at rate 0.8 for young readers.
 Reading stops when the page turns. If the browser has no speech support, the Play button is hidden.
+Target words stay tappable while the page is read.
 
 The audio source sits behind the `ReadAloudSource` interface (`types.ts`), so recorded audio can
 replace text-to-speech later by adding a new source and changing one line in `useReadAloud.ts`.
 
-Not built yet: tap-a-word vocabulary, recorded audio, exercises, progress, Credits page.
+Not built yet: recorded audio, exercises, progress, Credits page.
