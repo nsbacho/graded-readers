@@ -11,4 +11,5 @@ person or AI reader ticks them (delete this section if the PR adds or changes no
 - [ ] Natural, simple word order; no fronting or inversion for effect ("Under the tree sat Ben.")
 - [ ] Phrasal verbs only with meanings a picture can show ("looks up" yes, "gives up" no)
 - [ ] Every he / she / it / they clearly points to one character on the page
+- [ ] Each "review:" note from the level check is fine (e.g. "The door is closed." describes a state, not an action someone does)
 - [ ] If the grammar check flagged a sentence that is really fine, the PR says so and why

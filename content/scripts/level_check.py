@@ -258,12 +258,15 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
 
     grammar = GrammarCheck(level)
     grammar_fails: list[str] = []
+    grammar_notes: list[str] = []
 
     for page in book["pages"]:
         n = page["page"]
         for sentence in page["sentences"]:
             for rule_id, match in grammar.issues(sentence):
                 grammar_fails.append(f"grammar: {grammar.name(rule_id)} [{rule_id}] on page {n}: '{match}' in: {sentence}")
+            for note in grammar.notes(sentence):
+                grammar_notes.append(f"page {n}: {note}. Sentence: {sentence}")
             toks = tokens(sentence)
             sentence_lengths.append((len(toks), n, sentence))
             lowered = [t.lower() for t in toks]
@@ -368,6 +371,7 @@ def check_book(path: Path, write: bool) -> tuple[bool, list[str]]:
     lines.append(f"grammar: {len(grammar_fails)} problem(s)" if grammar_fails else "grammar: ok")
     lines += [f"FAIL: {f}" if not f.startswith("    ") else f for f in fail]
     lines += [f"warn: {w}" for w in warn]
+    lines += [f"review: {r}" for r in grammar_notes]
     return passed, lines
 
 
