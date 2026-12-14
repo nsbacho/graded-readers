@@ -35,7 +35,7 @@ allowed:
     note: "We also allow its negative (CEFR-J B1.1)."
   - id: past-simple
     name: "Past simple, affirmative only: was / were, regular and irregular verbs"
-    example: "Ben was sad. He looked in the garden. Dot went home."
+    example: "Ben was sad. He looked in the yard. Dot went home."
     cefrj: "64, 65 (A1.3)"
     note: "Negatives and questions ('didn't', 'Did you...?') are A2.1, see below."
   - id: can
@@ -78,7 +78,7 @@ allowed:
     cefrj: "150, 155, 161 (A1.1-A1.2)"
   - id: think-clause
     name: "I think / I know + clause, without 'that'"
-    example: "I think it is in the garden."
+    example: "I think it is in the yard."
     cefrj: "162 (A1.2)"
   - id: phrasal-verbs
     name: "Common verb + particle, when both words are on the A1 wordlist"

@@ -1,6 +1,6 @@
 # Pilot book 1 of the A1 series "Kim, Ben and Dot".
-# Characters and places follow the series bible: CH-01 Kim, CH-02 Ben, CH-03 Dot, ST-01 Kim's house and garden.
-# Story shape: problem (lost hat) -> three tries (kitchen, garden, tree) -> twist (Dot has it) -> food joke.
+# Characters and places follow the series bible: CH-01 Kim, CH-02 Ben, CH-03 Dot, ST-01 Kim's house and yard.
+# Story shape: problem (lost hat) -> three tries (kitchen, yard, tree) -> twist (Dot has it) -> food joke.
 # The pictures show Dot with the hat from page 3 on, before the text does.
 # Stats and status filled in by content/scripts/level_check.py --write.
 id: L1-B01
@@ -41,7 +41,7 @@ target_words:
     pos: noun
     definition: The room where you make food.
     pages: [2, 4, 5]
-  - word: garden
+  - word: yard
     pos: noun
     definition: A place next to a house with grass, flowers and trees.
     pages: [6, 7, 8]
@@ -101,7 +101,7 @@ pages:
       brief: >-
         Place: ST-01, kitchen. Who: CH-01 holds up one finger, smiling (her idea face). CH-02 still holds
         half a sandwich. Must show: the whole kitchen, so the reader can see where they will look. Hidden
-        detail: CH-03 wearing the red hat peeks in at the window from the garden. Feeling: hopeful.
+        detail: CH-03 wearing the red hat peeks in at the window from the yard. Feeling: hopeful.
 
   - page: 5
     sentences:
@@ -120,14 +120,14 @@ pages:
 
   - page: 6
     sentences:
-      - '"Is it in the garden?" says Kim.'
-      - They run to the garden.
-    vocab: [garden]
+      - '"Is it in the yard?" says Kim.'
+      - They run to the yard.
+    vocab: [yard]
     image:
       id: L1-B01-p06
       brief: >-
-        Place: ST-01, garden: big tree, swing, small green gate. Who: CH-01 and CH-02 run out of the blue
-        door into the garden. Must show: the garden, wide and sunny. Hidden detail: CH-03 wearing the red
+        Place: ST-01, yard: big tree, swing, small green gate. Who: CH-01 and CH-02 run out of the blue
+        door into the yard. Must show: the yard, wide and sunny. Hidden detail: CH-03 wearing the red
         hat lies on the swing. Feeling: hopeful.
 
   - page: 7
@@ -136,25 +136,25 @@ pages:
       - No, it isn't.
       - Is it in the grass?
       - No, it isn't.
-      - It is not in the garden!
-    vocab: [garden]
+      - It is not in the yard!
+    vocab: [yard]
     image:
       id: L1-B01-p07
       brief: >-
-        Place: ST-01, garden, flower bed. Who: CH-02 kneels and looks in the flowers. CH-01 looks in the
-        grass, hands on her knees. Must show: the garden with red and yellow flowers. Hidden detail: CH-03
+        Place: ST-01, yard, flower bed. Who: CH-02 kneels and looks in the flowers. CH-01 looks in the
+        grass, hands on her knees. Must show: the yard with red and yellow flowers. Hidden detail: CH-03
         wearing the red hat sits behind the flowers, only the hat and ears showing. Feeling: puzzled.
 
   - page: 8
     sentences:
-      - '"There is a tree in the garden," says Ben.'
+      - '"There is a tree in the yard," says Ben.'
       - '"Is it in the tree?"'
-    vocab: [garden, tree]
+    vocab: [yard, tree]
     image:
       id: L1-B01-p08
       brief: >-
-        Place: ST-01, garden. Who: CH-02 points up at the big tree. CH-01 looks up too. Must show: the big
-        tree, large and in front, and the garden around it. Hidden detail: CH-03 wearing the red hat sits by
+        Place: ST-01, yard. Who: CH-02 points up at the big tree. CH-01 looks up too. Must show: the big
+        tree, large and in front, and the yard around it. Hidden detail: CH-03 wearing the red hat sits by
         the green gate and watches them. Feeling: curious.
 
   - page: 9
@@ -167,7 +167,7 @@ pages:
     image:
       id: L1-B01-p09
       brief: >-
-        Place: ST-01, garden, looking up into the big tree. Who: CH-01 stands on the swing and looks into
+        Place: ST-01, yard, looking up into the big tree. Who: CH-01 stands on the swing and looks into
         the branches. Must show: the tree, a small blue bird and an old yellow ball in its branches, no hat.
         Hidden detail: at the bottom of the picture, CH-03 wearing the red hat walks under the swing.
         Feeling: disappointed.
@@ -181,7 +181,7 @@ pages:
     image:
       id: L1-B01-p10
       brief: >-
-        Place: ST-01, garden. Who: CH-02 sits under the big tree, chin in his hands. CH-01 pats his arm.
+        Place: ST-01, yard. Who: CH-02 sits under the big tree, chin in his hands. CH-01 pats his arm.
         Must show: the tree. Hidden detail: CH-03 wearing the red hat trots towards them, nearer than
         before. Feeling: sad (gently, not upset).
 
@@ -194,7 +194,7 @@ pages:
     image:
       id: L1-B01-p11
       brief: >-
-        Place: ST-01, garden, under the tree. Who: CH-03 stands in the center for the first time, wearing
+        Place: ST-01, yard, under the tree. Who: CH-03 stands in the center for the first time, wearing
         the red hat, tail up, very pleased. CH-01 and CH-02 stare, mouths open. Must show: the red hat on
         CH-03's head, big and clear. Feeling: surprised.
 
@@ -206,6 +206,6 @@ pages:
     image:
       id: L1-B01-p12
       brief: >-
-        Place: ST-01, garden. Who: CH-02 laughs with the red hat back on his head. CH-01 laughs too.
+        Place: ST-01, yard. Who: CH-02 laughs with the red hat back on his head. CH-01 laughs too.
         Must show: the red hat on CH-02's head. Hidden detail: CH-03 licks her lips, with a few sandwich
         crumbs on her nose and an empty plate beside her. Feeling: funny.
