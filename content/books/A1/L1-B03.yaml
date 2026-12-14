@@ -3,7 +3,7 @@
 # "Woof!" gets Ben told off ("It isn't me!"). Kim looks for a pencil and finds Dot,
 # who has the pencil. Twist ending: the teacher laughs, and Dot is the most quiet
 # one in the classroom.
-# The teacher is a new adult with no ID in the series bible; briefs describe her.
+# The teacher is CH-04 in the series bible.
 # Stats and status filled in by content/scripts/level_check.py --write.
 id: L1-B03
 schema_version: 1
@@ -85,9 +85,8 @@ pages:
     image:
       id: L1-B03-p03
       brief: >-
-        ST-02, the classroom: desks, chairs, a board, children's pictures on the wall. The
-        teacher (a friendly young woman with glasses and a yellow cardigan; not in the series
-        bible) stands at the front and smiles. CH-01 and CH-02 walk in. The blue bag on
+        ST-02, the classroom: desks, chairs, a board, children's pictures on the wall. CH-04,
+        the teacher, stands at the front and smiles. CH-01 and CH-02 walk in. The blue bag on
         CH-01's back has a bump in it shaped like a small dog.
 
   - page: 4
@@ -110,7 +109,7 @@ pages:
     image:
       id: L1-B03-p05
       brief: >-
-        The teacher writes simple words on the board, finger to her lips. The class sits
+        CH-04 writes simple words on the board, finger to her lips. The class sits
         still. Under CH-01's desk, CH-03's nose pushes the bag open a little.
 
   - page: 6
@@ -122,7 +121,7 @@ pages:
     image:
       id: L1-B03-p06
       brief: >-
-        The teacher turns round from the board and looks at CH-02. All the children look at
+        CH-04 turns round from the board and looks at CH-02. All the children look at
         CH-02 too. A "Woof!" speech shape comes from under CH-01's desk, from the bag.
         CH-02 looks surprised.
 
@@ -134,7 +133,7 @@ pages:
     image:
       id: L1-B03-p07
       brief: >-
-        CH-02 holds up both hands: "It isn't me!" The teacher has her hands on her hips. The
+        CH-02 holds up both hands: "It isn't me!" CH-04 has her hands on her hips. The
         children are quiet. CH-01 looks down at her bag and starts to understand.
 
   - page: 8
@@ -182,7 +181,7 @@ pages:
     image:
       id: L1-B03-p11
       brief: >-
-        CH-02 laughs, pointing at CH-03. The children laugh. The teacher stands still and
+        CH-02 laughs, pointing at CH-03. The children laugh. CH-04 stands still and
         looks at CH-03 with a serious face. The reader can't tell yet if she is angry.
 
   - page: 12
@@ -194,8 +193,8 @@ pages:
     image:
       id: L1-B03-p12
       brief: >-
-        The teacher kneels down, laughing, and holds out her hand. CH-03 sits and puts the
-        yellow pencil in the teacher's hand.
+        CH-04 kneels down, laughing, and holds out her hand. CH-03 sits and puts the
+        yellow pencil in CH-04's hand.
 
   - page: 13
     sentences:
@@ -207,5 +206,5 @@ pages:
       id: L1-B03-p13
       brief: >-
         CH-03 sits on a chair at a desk between CH-01 and CH-02, very still and proud, like
-        the best student. The teacher smiles at her. CH-02 is wriggling and CH-01 is giggling,
+        the best student. CH-04 smiles at her. CH-02 is wriggling and CH-01 is giggling,
         so Dot is the most quiet one in the room.
