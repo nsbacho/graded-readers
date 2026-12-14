@@ -6,8 +6,8 @@ The single source of truth for all reader content. The app only reads from here.
 content/
   books/<level>/<id>.yaml   one file per book, e.g. books/A1/L1-B03.yaml
   schema/                   book.schema.yaml (JSON Schema, written in YAML)
-  wordlists/                Cambridge YLE wordlists
-  scripts/                  validate.py (and the level check, coming next)
+  wordlists/                A1.csv vocabulary list and its sources (see wordlists/README.md)
+  scripts/                  validate.py, build_wordlist.py (and the level check, coming next)
 ```
 
 ## Validate books
