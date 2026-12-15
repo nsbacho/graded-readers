@@ -1,0 +1,212 @@
+# Pilot book 5. Premise: the first snow day in Kim's yard (ST-01). Kim and Ben make a
+# snowman with stones for eyes and a carrot for a nose. It is cold, so they go inside
+# for hot chocolate. The pictures show Dot taking the carrot nose. Kim looks out of the
+# window: the snowman has no nose! Small dog feet in the snow lead to Dot's bed, where
+# Dot has the carrot. Twist ending: Ben gives the snowman a new nose, his own banana
+# (running gag, varied: this time Ben's snack goes to the snowman). Last picture: Dot
+# looks at the new nose.
+# snowman is above A1, so it is a glossed word.
+# Stats and status filled in by content/scripts/level_check.py --write.
+id: L1-B05
+schema_version: 2
+title: Dot and the Snowman
+series: Kim, Ben and Dot
+level: A1
+status: level-checked
+
+stats:
+  word_count: 192
+  pages: 13
+  longest_sentence: 9
+  coverage: 99.4
+
+allowed_off_list:
+  - word: Kim
+    reason: Character name (CH-01).
+  - word: Ben
+    reason: Character name (CH-02).
+  - word: Dot
+    reason: Character name (CH-03, the dog).
+  - word: oh
+    reason: Kim's "Oh no!" on page 7. Easy to understand from her face in the picture.
+
+target_words:
+  - word: snow
+    pos: noun
+    definition: Soft, white, cold bits. They fall from the sky in winter.
+    pages: [1, 2, 9]
+  - word: cold
+    pos: adjective
+    definition: Not warm. Snow and ice are cold.
+    pages: [1, 5, 6]
+  - word: nose
+    pos: noun
+    definition: The part in the middle of your face. You smell with it.
+    pages: [4, 8, 11, 12, 13]
+
+glossed_words:
+  - word: snowman
+    pos: noun
+    definition: A big snow person. Children make it in winter.
+    pages: [2, 3, 4, 7, 8, 12, 13]
+
+pages:
+  - page: 1
+    sentences:
+      - It is a cold winter day.
+      - There is snow in the yard!
+      - Kim, Ben and Dot run outside.
+    vocab: [cold, snow]
+    image:
+      id: L1-B05-p01
+      brief: >-
+        ST-01, Kim's yard in winter: thick white snow on the ground, the tree and the
+        roof. CH-01 and CH-02 run out of the back door in coats, hats and scarves. CH-03
+        jumps into the snow, only her ears and tail showing above it.
+
+  - page: 2
+    sentences:
+      - '"Let''s make a snowman!" says Kim.'
+      - Kim and Ben make a big ball of snow.
+    vocab: [snow]
+    image:
+      id: L1-B05-p02
+      brief: >-
+        CH-01 and CH-02 push a big ball of snow across the yard, leaving a green line in
+        the snow behind it. CH-03 runs next to the ball, barking happily.
+
+  - page: 3
+    sentences:
+      - The snowman has a big body.
+      - He has a small head.
+      - Ben gives him two black eyes.
+    vocab: []
+    image:
+      id: L1-B05-p03
+      brief: >-
+        The snowman is two snowballs high: a big body and a small head on top. CH-02
+        presses two small black stones into the head as eyes. CH-01 claps.
+
+  - page: 4
+    sentences:
+      - Kim has a carrot.
+      - '"This is the nose," says Kim.'
+      - Now the snowman has an orange nose.
+    vocab: [nose]
+    image:
+      id: L1-B05-p04
+      brief: >-
+        CH-01 pushes a long orange carrot into the snowman's face as a nose. The snowman
+        now has eyes and a carrot nose. Hidden detail: CH-03 sits very still and looks
+        only at the carrot, licking her lips.
+
+  - page: 5
+    sentences:
+      - '"I am cold," says Ben.'
+      - '"Me too," says Kim.'
+      - '"Let''s go inside!"'
+    vocab: [cold]
+    image:
+      id: L1-B05-p05
+      brief: >-
+        CH-01 and CH-02 have red noses and red cheeks. CH-02 hugs himself and shivers.
+        CH-01 points at the back door. CH-03 does not follow them; she sits by the snowman.
+
+  - page: 6
+    sentences:
+      - Kim and Ben drink hot chocolate.
+      - It is warm inside.
+      - But Dot is outside in the cold.
+    vocab: [cold]
+    image:
+      id: L1-B05-p06
+      brief: >-
+        Must show the twist first. Split picture. Left: the warm kitchen, CH-01 and CH-02
+        at the table with big cups of hot chocolate, not looking at the window. Right,
+        through the kitchen window: the snowy yard, where CH-03 stands on her back legs
+        next to the snowman and pulls the carrot out with her mouth.
+
+  - page: 7
+    sentences:
+      - Kim looks out of the window.
+      - '"Oh no!" says Kim.'
+      - '"Look at the snowman!"'
+    vocab: []
+    image:
+      id: L1-B05-p07
+      brief: >-
+        CH-01 at the kitchen window, both hands on the glass, mouth open. CH-02 comes to
+        look, still holding his cup. Outside we see the snowman's back. CH-03 is not in
+        the yard.
+
+  - page: 8
+    sentences:
+      - The snowman has two eyes.
+      - But he has no nose!
+      - Where is his nose?
+    vocab: [nose]
+    image:
+      id: L1-B05-p08
+      brief: >-
+        Close-up of the snowman's face: two black stone eyes and a small hole where the
+        carrot was. No nose. The snowman looks surprised.
+
+  - page: 9
+    sentences:
+      - Kim and Ben run outside.
+      - There are small feet in the snow.
+    vocab: [snow]
+    image:
+      id: L1-B05-p09
+      brief: >-
+        CH-01 and CH-02 in the yard, looking down. A line of small dog paw prints goes from
+        the snowman, across the snow, to the back door of the house. CH-01 points at them.
+
+  - page: 10
+    sentences:
+      - The small feet go to the house.
+      - They go to Dot's bed.
+    vocab: []
+    image:
+      id: L1-B05-p10
+      brief: >-
+        Inside the house: wet little paw prints on the kitchen floor lead to a dog bed in
+        the corner. CH-01 and CH-02 follow them on tiptoe. Only CH-03's tail shows over
+        the side of the bed.
+
+  - page: 11
+    sentences:
+      - Dot is in her bed.
+      - And Dot has the nose!
+    vocab: [nose]
+    image:
+      id: L1-B05-p11
+      brief: >-
+        CH-03 lies in her bed with the orange carrot between her front paws. One bite is
+        gone. She looks up at CH-01 and CH-02 with big eyes. CH-01 laughs. CH-02 puts his
+        hands on his head.
+
+  - page: 12
+    sentences:
+      - Ben has a banana.
+      - '"Here is a new nose," says Ben.'
+      - Now the snowman has a yellow nose!
+    vocab: [nose]
+    image:
+      id: L1-B05-p12
+      brief: >-
+        Back in the yard. CH-02 pushes a yellow banana into the snowman's face as a new
+        nose. It is long and curved, and looks very funny. CH-01 laughs.
+
+  - page: 13
+    sentences:
+      - The snowman is happy.
+      - Kim and Ben are happy.
+      - And Dot looks at the new nose.
+    vocab: [nose]
+    image:
+      id: L1-B05-p13
+      brief: >-
+        Wide view of the snowy yard. The snowman with stone eyes and a banana nose seems to
+        smile. CH-01 and CH-02 stand next to it, laughing. Hidden detail: CH-03 sits in the
+        snow and looks up at the banana, licking her lips again.
